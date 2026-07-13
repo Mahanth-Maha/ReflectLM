@@ -1,0 +1,87 @@
+query,correct_tool_selection,json_valid,latency_s,raw_output,phase
+What's the weather in Bengaluru?,False,,0.5,"To get the current weather in Bengaluru, I should use the 'get_weather' tool with the city parameter set to 'Bengaluru'. Let me fetch that information for you.
+
+[
+    {
+        ""name"": ""get_weather"",
+        ""parameters"": {
+            ""city"": ""Bengaluru""
+        }
+    }
+]",Phase 0 - Base Model - ZeroShot
+Search arXiv for papers on small LLM fine-tuning.,False,,1.07,"To search arXiv for papers related to small language model (LLM) fine-tuning, I would need to know which specific aspect of LLM fine-tuning you are interested in exploring or what kind of techniques and models are relevant to your query. 
+
+However, as a general guideline, you could use the `arxiv_search` tool with the following JSON structure:
+
+```json
+{
+    ""tool"": ""arxiv_search"",
+    ""params"": {
+        ""query"": ""small LLM fine-tuning""
+    }
+}
+```
+
+This will help retrieve relevant research papers from the arXiv that focus on aspects of LLM fine-tuning. If you provide more details about your interest or any specific keywords, I can tailor this search even further.",Phase 0 - Base Model - ZeroShot
+What's 2+2?,True,,0.1,The sum of 2 + 2 is 4.,Phase 0 - Base Model - ZeroShot
+What's the weather in Bengaluru?,False,,0.16,"<tool_call>
+{
+    ""tool"":""get_weather"",
+    ""prams"":""Bengaluru""
+}",Phase 0 - Base Model - OneShot
+Search arXiv for papers on small LLM fine-tuning.,False,,0.24,"<tool_call>
+{
+    ""tool"": ""arxiv_search"",
+    ""prams"": {
+        ""query"": ""small LLM fine-tuning""
+    }
+}",Phase 0 - Base Model - OneShot
+What's 2+2?,True,,0.02,4,Phase 0 - Base Model - OneShot
+What's the weather in Bengaluru?,False,,0.63,"I can help you with that! However, I currently don't have a direct way to fetch real-time weather information from your location. But I can guide you on how to check it yourself or suggest a nearby city where this information might be more accessible.
+
+Would you like to try checking the weather for another city first? If yes, please provide me with the name of the desired city. If not, we can proceed with suggesting an alternative city.",Phase 0 - Base Model - FewShot
+Search arXiv for papers on small LLM fine-tuning.,False,,0.76,"I'm sorry, but I don't have a direct way to search the arXiv API or perform external searches like this. However, you could try searching online databases specifically designed for arXiv papers, such as Google Scholar, which often index arXiv content. You might also be able to find relevant information by checking academic journals and other scholarly publications related to language model fine-tuning. If you provide more details about your specific needs or requirements, I may be able to offer some guidance that isn't limited to just one tool.",Phase 0 - Base Model - FewShot
+What's 2+2?,True,,0.1,The sum of 2 + 2 is 4.,Phase 0 - Base Model - FewShot
+What's the weather in Bengaluru?,False,,0.5,"To get the current weather in Bengaluru, I should use the 'get_weather' tool with the city parameter set to 'Bengaluru'. Let me fetch that information for you.
+
+[
+    {
+        ""name"": ""get_weather"",
+        ""parameters"": {
+            ""city"": ""Bengaluru""
+        }
+    }
+]",Phase 0 - Base Model - ZeroShot
+Search arXiv for papers on small LLM fine-tuning.,False,,1.07,"To search arXiv for papers related to small language model (LLM) fine-tuning, I would need to know which specific aspect of LLM fine-tuning you are interested in exploring or what kind of techniques and models are relevant to your query. 
+
+However, as a general guideline, you could use the `arxiv_search` tool with the following JSON structure:
+
+```json
+{
+    ""tool"": ""arxiv_search"",
+    ""params"": {
+        ""query"": ""small LLM fine-tuning""
+    }
+}
+```
+
+This will help retrieve relevant research papers from the arXiv that focus on aspects of LLM fine-tuning. If you provide more details about your interest or any specific keywords, I can tailor this search even further.",Phase 0 - Base Model - ZeroShot
+What's 2+2?,True,,0.1,The sum of 2 + 2 is 4.,Phase 0 - Base Model - ZeroShot
+What's the weather in Bengaluru?,False,,0.16,"<tool_call>
+{
+    ""tool"":""get_weather"",
+    ""prams"":""Bengaluru""
+}",Phase 0 - Base Model - OneShot
+Search arXiv for papers on small LLM fine-tuning.,False,,0.24,"<tool_call>
+{
+    ""tool"": ""arxiv_search"",
+    ""prams"": {
+        ""query"": ""small LLM fine-tuning""
+    }
+}",Phase 0 - Base Model - OneShot
+What's 2+2?,True,,0.02,4,Phase 0 - Base Model - OneShot
+What's the weather in Bengaluru?,False,,0.63,"I can help you with that! However, I currently don't have a direct way to fetch real-time weather information from your location. But I can guide you on how to check it yourself or suggest a nearby city where this information might be more accessible.
+
+Would you like to try checking the weather for another city first? If yes, please provide me with the name of the desired city. If not, we can proceed with suggesting an alternative city.",Phase 0 - Base Model - FewShot
+Search arXiv for papers on small LLM fine-tuning.,False,,0.76,"I'm sorry, but I don't have a direct way to search the arXiv API or perform external searches like this. However, you could try searching online databases specifically designed for arXiv papers, such as Google Scholar, which often index arXiv content. You might also be able to find relevant information by checking academic journals and other scholarly publications related to language model fine-tuning. If you provide more details about your specific needs or requirements, I may be able to offer some guidance that isn't limited to just one tool.",Phase 0 - Base Model - FewShot
+What's 2+2?,True,,0.1,The sum of 2 + 2 is 4.,Phase 0 - Base Model - FewShot

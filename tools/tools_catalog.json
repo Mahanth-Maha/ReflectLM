@@ -1,0 +1,3850 @@
+[
+  {
+    "name": "get_weather",
+    "description": "Get current weather for a city",
+    "parameters": {
+      "city": "str",
+      "units": "str"
+    }
+  },
+  {
+    "name": "web_search",
+    "description": "Search the web for a query",
+    "parameters": {
+      "query": "str",
+      "num_results": "int"
+    }
+  },
+  {
+    "name": "arxiv_search",
+    "description": "Search arXiv papers",
+    "parameters": {
+      "query": "str",
+      "max_results": "int"
+    }
+  },
+  {
+    "name": "calculator",
+    "description": "Evaluate a math expression",
+    "parameters": {
+      "expression": "str"
+    }
+  },
+  {
+    "name": "currency_convert",
+    "description": "Convert currency amount",
+    "parameters": {
+      "amount": "float",
+      "from_currency": "str",
+      "to_currency": "str"
+    }
+  },
+  {
+    "name": "get_time",
+    "description": "Get current time in a timezone",
+    "parameters": {
+      "timezone": "str"
+    }
+  },
+  {
+    "name": "wikipedia_lookup",
+    "description": "Get a Wikipedia summary for a topic",
+    "parameters": {
+      "topic": "str",
+      "language": "str"
+    }
+  },
+  {
+    "name": "geocode",
+    "description": "Get lat/lon for a place name",
+    "parameters": {
+      "place": "str"
+    }
+  },
+  {
+    "name": "translate_text",
+    "description": "Translate text between languages",
+    "parameters": {
+      "text": "str",
+      "source_lang": "str",
+      "target_lang": "str"
+    }
+  },
+  {
+    "name": "generate_uuid",
+    "description": "Generate a unique identifier",
+    "parameters": {
+      "version": "int"
+    }
+  },
+  {
+    "name": "semantic_scholar_search_paper",
+    "description": "Search Semantic Scholar for paper",
+    "parameters": {
+      "query": "str",
+      "year_range": "str"
+    }
+  },
+  {
+    "name": "get_paper_details",
+    "description": "Retrieve full details of a specific paper",
+    "parameters": {
+      "paper_id": "str"
+    }
+  },
+  {
+    "name": "crossref_paper_lookup",
+    "description": "Lookup paper metadata via CrossRef API",
+    "parameters": {
+      "doi": "str"
+    }
+  },
+  {
+    "name": "pubmed_fetch_paper",
+    "description": "Fetch paper from PubMed",
+    "parameters": {
+      "pmid": "str"
+    }
+  },
+  {
+    "name": "export_paper_citation",
+    "description": "Export citation for paper",
+    "parameters": {
+      "paper_id": "str",
+      "format": "str"
+    }
+  },
+  {
+    "name": "semantic_scholar_search_author",
+    "description": "Search Semantic Scholar for author",
+    "parameters": {
+      "query": "str",
+      "year_range": "str"
+    }
+  },
+  {
+    "name": "get_author_details",
+    "description": "Retrieve full details of a specific author",
+    "parameters": {
+      "author_id": "str"
+    }
+  },
+  {
+    "name": "crossref_author_lookup",
+    "description": "Lookup author metadata via CrossRef API",
+    "parameters": {
+      "doi": "str"
+    }
+  },
+  {
+    "name": "pubmed_fetch_author",
+    "description": "Fetch author from PubMed",
+    "parameters": {
+      "pmid": "str"
+    }
+  },
+  {
+    "name": "export_author_citation",
+    "description": "Export citation for author",
+    "parameters": {
+      "author_id": "str",
+      "format": "str"
+    }
+  },
+  {
+    "name": "semantic_scholar_search_citation",
+    "description": "Search Semantic Scholar for citation",
+    "parameters": {
+      "query": "str",
+      "year_range": "str"
+    }
+  },
+  {
+    "name": "get_citation_details",
+    "description": "Retrieve full details of a specific citation",
+    "parameters": {
+      "citation_id": "str"
+    }
+  },
+  {
+    "name": "crossref_citation_lookup",
+    "description": "Lookup citation metadata via CrossRef API",
+    "parameters": {
+      "doi": "str"
+    }
+  },
+  {
+    "name": "pubmed_fetch_citation",
+    "description": "Fetch citation from PubMed",
+    "parameters": {
+      "pmid": "str"
+    }
+  },
+  {
+    "name": "export_citation_citation",
+    "description": "Export citation for citation",
+    "parameters": {
+      "citation_id": "str",
+      "format": "str"
+    }
+  },
+  {
+    "name": "semantic_scholar_search_dataset",
+    "description": "Search Semantic Scholar for dataset",
+    "parameters": {
+      "query": "str",
+      "year_range": "str"
+    }
+  },
+  {
+    "name": "get_dataset_details",
+    "description": "Retrieve full details of a specific dataset",
+    "parameters": {
+      "dataset_id": "str"
+    }
+  },
+  {
+    "name": "crossref_dataset_lookup",
+    "description": "Lookup dataset metadata via CrossRef API",
+    "parameters": {
+      "doi": "str"
+    }
+  },
+  {
+    "name": "pubmed_fetch_dataset",
+    "description": "Fetch dataset from PubMed",
+    "parameters": {
+      "pmid": "str"
+    }
+  },
+  {
+    "name": "export_dataset_citation",
+    "description": "Export citation for dataset",
+    "parameters": {
+      "dataset_id": "str",
+      "format": "str"
+    }
+  },
+  {
+    "name": "semantic_scholar_search_patent",
+    "description": "Search Semantic Scholar for patent",
+    "parameters": {
+      "query": "str",
+      "year_range": "str"
+    }
+  },
+  {
+    "name": "get_patent_details",
+    "description": "Retrieve full details of a specific patent",
+    "parameters": {
+      "patent_id": "str"
+    }
+  },
+  {
+    "name": "crossref_patent_lookup",
+    "description": "Lookup patent metadata via CrossRef API",
+    "parameters": {
+      "doi": "str"
+    }
+  },
+  {
+    "name": "pubmed_fetch_patent",
+    "description": "Fetch patent from PubMed",
+    "parameters": {
+      "pmid": "str"
+    }
+  },
+  {
+    "name": "export_patent_citation",
+    "description": "Export citation for patent",
+    "parameters": {
+      "patent_id": "str",
+      "format": "str"
+    }
+  },
+  {
+    "name": "semantic_scholar_search_clinical_trial",
+    "description": "Search Semantic Scholar for clinical_trial",
+    "parameters": {
+      "query": "str",
+      "year_range": "str"
+    }
+  },
+  {
+    "name": "get_clinical_trial_details",
+    "description": "Retrieve full details of a specific clinical_trial",
+    "parameters": {
+      "clinical_trial_id": "str"
+    }
+  },
+  {
+    "name": "crossref_clinical_trial_lookup",
+    "description": "Lookup clinical_trial metadata via CrossRef API",
+    "parameters": {
+      "doi": "str"
+    }
+  },
+  {
+    "name": "pubmed_fetch_clinical_trial",
+    "description": "Fetch clinical_trial from PubMed",
+    "parameters": {
+      "pmid": "str"
+    }
+  },
+  {
+    "name": "export_clinical_trial_citation",
+    "description": "Export citation for clinical_trial",
+    "parameters": {
+      "clinical_trial_id": "str",
+      "format": "str"
+    }
+  },
+  {
+    "name": "get_stock_price",
+    "description": "Get real-time price of stock",
+    "parameters": {
+      "symbol": "str"
+    }
+  },
+  {
+    "name": "get_stock_history",
+    "description": "Get historical time series for stock",
+    "parameters": {
+      "symbol": "str",
+      "interval": "str",
+      "range": "str"
+    }
+  },
+  {
+    "name": "analyze_stock_sentiment",
+    "description": "Analyze news sentiment for stock",
+    "parameters": {
+      "symbol": "str"
+    }
+  },
+  {
+    "name": "get_stock_moving_average",
+    "description": "Calculate moving average for stock",
+    "parameters": {
+      "symbol": "str",
+      "period": "int"
+    }
+  },
+  {
+    "name": "predict_stock_trend",
+    "description": "Basic trend prediction for stock",
+    "parameters": {
+      "symbol": "str",
+      "model": "str"
+    }
+  },
+  {
+    "name": "get_crypto_price",
+    "description": "Get real-time price of crypto",
+    "parameters": {
+      "symbol": "str"
+    }
+  },
+  {
+    "name": "get_crypto_history",
+    "description": "Get historical time series for crypto",
+    "parameters": {
+      "symbol": "str",
+      "interval": "str",
+      "range": "str"
+    }
+  },
+  {
+    "name": "analyze_crypto_sentiment",
+    "description": "Analyze news sentiment for crypto",
+    "parameters": {
+      "symbol": "str"
+    }
+  },
+  {
+    "name": "get_crypto_moving_average",
+    "description": "Calculate moving average for crypto",
+    "parameters": {
+      "symbol": "str",
+      "period": "int"
+    }
+  },
+  {
+    "name": "predict_crypto_trend",
+    "description": "Basic trend prediction for crypto",
+    "parameters": {
+      "symbol": "str",
+      "model": "str"
+    }
+  },
+  {
+    "name": "get_forex_price",
+    "description": "Get real-time price of forex",
+    "parameters": {
+      "symbol": "str"
+    }
+  },
+  {
+    "name": "get_forex_history",
+    "description": "Get historical time series for forex",
+    "parameters": {
+      "symbol": "str",
+      "interval": "str",
+      "range": "str"
+    }
+  },
+  {
+    "name": "analyze_forex_sentiment",
+    "description": "Analyze news sentiment for forex",
+    "parameters": {
+      "symbol": "str"
+    }
+  },
+  {
+    "name": "get_forex_moving_average",
+    "description": "Calculate moving average for forex",
+    "parameters": {
+      "symbol": "str",
+      "period": "int"
+    }
+  },
+  {
+    "name": "predict_forex_trend",
+    "description": "Basic trend prediction for forex",
+    "parameters": {
+      "symbol": "str",
+      "model": "str"
+    }
+  },
+  {
+    "name": "get_commodity_price",
+    "description": "Get real-time price of commodity",
+    "parameters": {
+      "symbol": "str"
+    }
+  },
+  {
+    "name": "get_commodity_history",
+    "description": "Get historical time series for commodity",
+    "parameters": {
+      "symbol": "str",
+      "interval": "str",
+      "range": "str"
+    }
+  },
+  {
+    "name": "analyze_commodity_sentiment",
+    "description": "Analyze news sentiment for commodity",
+    "parameters": {
+      "symbol": "str"
+    }
+  },
+  {
+    "name": "get_commodity_moving_average",
+    "description": "Calculate moving average for commodity",
+    "parameters": {
+      "symbol": "str",
+      "period": "int"
+    }
+  },
+  {
+    "name": "predict_commodity_trend",
+    "description": "Basic trend prediction for commodity",
+    "parameters": {
+      "symbol": "str",
+      "model": "str"
+    }
+  },
+  {
+    "name": "get_bond_price",
+    "description": "Get real-time price of bond",
+    "parameters": {
+      "symbol": "str"
+    }
+  },
+  {
+    "name": "get_bond_history",
+    "description": "Get historical time series for bond",
+    "parameters": {
+      "symbol": "str",
+      "interval": "str",
+      "range": "str"
+    }
+  },
+  {
+    "name": "analyze_bond_sentiment",
+    "description": "Analyze news sentiment for bond",
+    "parameters": {
+      "symbol": "str"
+    }
+  },
+  {
+    "name": "get_bond_moving_average",
+    "description": "Calculate moving average for bond",
+    "parameters": {
+      "symbol": "str",
+      "period": "int"
+    }
+  },
+  {
+    "name": "predict_bond_trend",
+    "description": "Basic trend prediction for bond",
+    "parameters": {
+      "symbol": "str",
+      "model": "str"
+    }
+  },
+  {
+    "name": "get_etf_price",
+    "description": "Get real-time price of etf",
+    "parameters": {
+      "symbol": "str"
+    }
+  },
+  {
+    "name": "get_etf_history",
+    "description": "Get historical time series for etf",
+    "parameters": {
+      "symbol": "str",
+      "interval": "str",
+      "range": "str"
+    }
+  },
+  {
+    "name": "analyze_etf_sentiment",
+    "description": "Analyze news sentiment for etf",
+    "parameters": {
+      "symbol": "str"
+    }
+  },
+  {
+    "name": "get_etf_moving_average",
+    "description": "Calculate moving average for etf",
+    "parameters": {
+      "symbol": "str",
+      "period": "int"
+    }
+  },
+  {
+    "name": "predict_etf_trend",
+    "description": "Basic trend prediction for etf",
+    "parameters": {
+      "symbol": "str",
+      "model": "str"
+    }
+  },
+  {
+    "name": "get_mutual_fund_price",
+    "description": "Get real-time price of mutual_fund",
+    "parameters": {
+      "symbol": "str"
+    }
+  },
+  {
+    "name": "get_mutual_fund_history",
+    "description": "Get historical time series for mutual_fund",
+    "parameters": {
+      "symbol": "str",
+      "interval": "str",
+      "range": "str"
+    }
+  },
+  {
+    "name": "analyze_mutual_fund_sentiment",
+    "description": "Analyze news sentiment for mutual_fund",
+    "parameters": {
+      "symbol": "str"
+    }
+  },
+  {
+    "name": "get_mutual_fund_moving_average",
+    "description": "Calculate moving average for mutual_fund",
+    "parameters": {
+      "symbol": "str",
+      "period": "int"
+    }
+  },
+  {
+    "name": "predict_mutual_fund_trend",
+    "description": "Basic trend prediction for mutual_fund",
+    "parameters": {
+      "symbol": "str",
+      "model": "str"
+    }
+  },
+  {
+    "name": "get_index_price",
+    "description": "Get real-time price of index",
+    "parameters": {
+      "symbol": "str"
+    }
+  },
+  {
+    "name": "get_index_history",
+    "description": "Get historical time series for index",
+    "parameters": {
+      "symbol": "str",
+      "interval": "str",
+      "range": "str"
+    }
+  },
+  {
+    "name": "analyze_index_sentiment",
+    "description": "Analyze news sentiment for index",
+    "parameters": {
+      "symbol": "str"
+    }
+  },
+  {
+    "name": "get_index_moving_average",
+    "description": "Calculate moving average for index",
+    "parameters": {
+      "symbol": "str",
+      "period": "int"
+    }
+  },
+  {
+    "name": "predict_index_trend",
+    "description": "Basic trend prediction for index",
+    "parameters": {
+      "symbol": "str",
+      "model": "str"
+    }
+  },
+  {
+    "name": "list_ec2_instances",
+    "description": "List all available ec2_instances",
+    "parameters": {
+      "region": "str",
+      "tags": "dict"
+    }
+  },
+  {
+    "name": "describe_ec2_instance",
+    "description": "Get configuration details of a ec2_instance",
+    "parameters": {
+      "ec2_instance_id": "str"
+    }
+  },
+  {
+    "name": "create_ec2_instance",
+    "description": "Provision a new ec2_instance",
+    "parameters": {
+      "config": "dict"
+    }
+  },
+  {
+    "name": "delete_ec2_instance",
+    "description": "Terminate or delete a ec2_instance",
+    "parameters": {
+      "ec2_instance_id": "str",
+      "force": "bool"
+    }
+  },
+  {
+    "name": "get_ec2_instance_metrics",
+    "description": "Fetch performance metrics for ec2_instance",
+    "parameters": {
+      "ec2_instance_id": "str",
+      "metric_name": "str",
+      "duration": "str"
+    }
+  },
+  {
+    "name": "list_s3_buckets",
+    "description": "List all available s3_buckets",
+    "parameters": {
+      "region": "str",
+      "tags": "dict"
+    }
+  },
+  {
+    "name": "describe_s3_bucket",
+    "description": "Get configuration details of a s3_bucket",
+    "parameters": {
+      "s3_bucket_id": "str"
+    }
+  },
+  {
+    "name": "create_s3_bucket",
+    "description": "Provision a new s3_bucket",
+    "parameters": {
+      "config": "dict"
+    }
+  },
+  {
+    "name": "delete_s3_bucket",
+    "description": "Terminate or delete a s3_bucket",
+    "parameters": {
+      "s3_bucket_id": "str",
+      "force": "bool"
+    }
+  },
+  {
+    "name": "get_s3_bucket_metrics",
+    "description": "Fetch performance metrics for s3_bucket",
+    "parameters": {
+      "s3_bucket_id": "str",
+      "metric_name": "str",
+      "duration": "str"
+    }
+  },
+  {
+    "name": "list_lambda_functions",
+    "description": "List all available lambda_functions",
+    "parameters": {
+      "region": "str",
+      "tags": "dict"
+    }
+  },
+  {
+    "name": "describe_lambda_function",
+    "description": "Get configuration details of a lambda_function",
+    "parameters": {
+      "lambda_function_id": "str"
+    }
+  },
+  {
+    "name": "create_lambda_function",
+    "description": "Provision a new lambda_function",
+    "parameters": {
+      "config": "dict"
+    }
+  },
+  {
+    "name": "delete_lambda_function",
+    "description": "Terminate or delete a lambda_function",
+    "parameters": {
+      "lambda_function_id": "str",
+      "force": "bool"
+    }
+  },
+  {
+    "name": "get_lambda_function_metrics",
+    "description": "Fetch performance metrics for lambda_function",
+    "parameters": {
+      "lambda_function_id": "str",
+      "metric_name": "str",
+      "duration": "str"
+    }
+  },
+  {
+    "name": "list_rds_clusters",
+    "description": "List all available rds_clusters",
+    "parameters": {
+      "region": "str",
+      "tags": "dict"
+    }
+  },
+  {
+    "name": "describe_rds_cluster",
+    "description": "Get configuration details of a rds_cluster",
+    "parameters": {
+      "rds_cluster_id": "str"
+    }
+  },
+  {
+    "name": "create_rds_cluster",
+    "description": "Provision a new rds_cluster",
+    "parameters": {
+      "config": "dict"
+    }
+  },
+  {
+    "name": "delete_rds_cluster",
+    "description": "Terminate or delete a rds_cluster",
+    "parameters": {
+      "rds_cluster_id": "str",
+      "force": "bool"
+    }
+  },
+  {
+    "name": "get_rds_cluster_metrics",
+    "description": "Fetch performance metrics for rds_cluster",
+    "parameters": {
+      "rds_cluster_id": "str",
+      "metric_name": "str",
+      "duration": "str"
+    }
+  },
+  {
+    "name": "list_vpcs",
+    "description": "List all available vpcs",
+    "parameters": {
+      "region": "str",
+      "tags": "dict"
+    }
+  },
+  {
+    "name": "describe_vpc",
+    "description": "Get configuration details of a vpc",
+    "parameters": {
+      "vpc_id": "str"
+    }
+  },
+  {
+    "name": "create_vpc",
+    "description": "Provision a new vpc",
+    "parameters": {
+      "config": "dict"
+    }
+  },
+  {
+    "name": "delete_vpc",
+    "description": "Terminate or delete a vpc",
+    "parameters": {
+      "vpc_id": "str",
+      "force": "bool"
+    }
+  },
+  {
+    "name": "get_vpc_metrics",
+    "description": "Fetch performance metrics for vpc",
+    "parameters": {
+      "vpc_id": "str",
+      "metric_name": "str",
+      "duration": "str"
+    }
+  },
+  {
+    "name": "list_iam_roles",
+    "description": "List all available iam_roles",
+    "parameters": {
+      "region": "str",
+      "tags": "dict"
+    }
+  },
+  {
+    "name": "describe_iam_role",
+    "description": "Get configuration details of a iam_role",
+    "parameters": {
+      "iam_role_id": "str"
+    }
+  },
+  {
+    "name": "create_iam_role",
+    "description": "Provision a new iam_role",
+    "parameters": {
+      "config": "dict"
+    }
+  },
+  {
+    "name": "delete_iam_role",
+    "description": "Terminate or delete a iam_role",
+    "parameters": {
+      "iam_role_id": "str",
+      "force": "bool"
+    }
+  },
+  {
+    "name": "get_iam_role_metrics",
+    "description": "Fetch performance metrics for iam_role",
+    "parameters": {
+      "iam_role_id": "str",
+      "metric_name": "str",
+      "duration": "str"
+    }
+  },
+  {
+    "name": "list_k8s_pods",
+    "description": "List all available k8s_pods",
+    "parameters": {
+      "region": "str",
+      "tags": "dict"
+    }
+  },
+  {
+    "name": "describe_k8s_pod",
+    "description": "Get configuration details of a k8s_pod",
+    "parameters": {
+      "k8s_pod_id": "str"
+    }
+  },
+  {
+    "name": "create_k8s_pod",
+    "description": "Provision a new k8s_pod",
+    "parameters": {
+      "config": "dict"
+    }
+  },
+  {
+    "name": "delete_k8s_pod",
+    "description": "Terminate or delete a k8s_pod",
+    "parameters": {
+      "k8s_pod_id": "str",
+      "force": "bool"
+    }
+  },
+  {
+    "name": "get_k8s_pod_metrics",
+    "description": "Fetch performance metrics for k8s_pod",
+    "parameters": {
+      "k8s_pod_id": "str",
+      "metric_name": "str",
+      "duration": "str"
+    }
+  },
+  {
+    "name": "list_k8s_nodes",
+    "description": "List all available k8s_nodes",
+    "parameters": {
+      "region": "str",
+      "tags": "dict"
+    }
+  },
+  {
+    "name": "describe_k8s_node",
+    "description": "Get configuration details of a k8s_node",
+    "parameters": {
+      "k8s_node_id": "str"
+    }
+  },
+  {
+    "name": "create_k8s_node",
+    "description": "Provision a new k8s_node",
+    "parameters": {
+      "config": "dict"
+    }
+  },
+  {
+    "name": "delete_k8s_node",
+    "description": "Terminate or delete a k8s_node",
+    "parameters": {
+      "k8s_node_id": "str",
+      "force": "bool"
+    }
+  },
+  {
+    "name": "get_k8s_node_metrics",
+    "description": "Fetch performance metrics for k8s_node",
+    "parameters": {
+      "k8s_node_id": "str",
+      "metric_name": "str",
+      "duration": "str"
+    }
+  },
+  {
+    "name": "list_docker_containers",
+    "description": "List all available docker_containers",
+    "parameters": {
+      "region": "str",
+      "tags": "dict"
+    }
+  },
+  {
+    "name": "describe_docker_container",
+    "description": "Get configuration details of a docker_container",
+    "parameters": {
+      "docker_container_id": "str"
+    }
+  },
+  {
+    "name": "create_docker_container",
+    "description": "Provision a new docker_container",
+    "parameters": {
+      "config": "dict"
+    }
+  },
+  {
+    "name": "delete_docker_container",
+    "description": "Terminate or delete a docker_container",
+    "parameters": {
+      "docker_container_id": "str",
+      "force": "bool"
+    }
+  },
+  {
+    "name": "get_docker_container_metrics",
+    "description": "Fetch performance metrics for docker_container",
+    "parameters": {
+      "docker_container_id": "str",
+      "metric_name": "str",
+      "duration": "str"
+    }
+  },
+  {
+    "name": "list_git_repos",
+    "description": "List all available git_repos",
+    "parameters": {
+      "region": "str",
+      "tags": "dict"
+    }
+  },
+  {
+    "name": "describe_git_repo",
+    "description": "Get configuration details of a git_repo",
+    "parameters": {
+      "git_repo_id": "str"
+    }
+  },
+  {
+    "name": "create_git_repo",
+    "description": "Provision a new git_repo",
+    "parameters": {
+      "config": "dict"
+    }
+  },
+  {
+    "name": "delete_git_repo",
+    "description": "Terminate or delete a git_repo",
+    "parameters": {
+      "git_repo_id": "str",
+      "force": "bool"
+    }
+  },
+  {
+    "name": "get_git_repo_metrics",
+    "description": "Fetch performance metrics for git_repo",
+    "parameters": {
+      "git_repo_id": "str",
+      "metric_name": "str",
+      "duration": "str"
+    }
+  },
+  {
+    "name": "send_or_create_email",
+    "description": "Create or send a new email",
+    "parameters": {
+      "content": "str",
+      "recipients_or_assignees": "list"
+    }
+  },
+  {
+    "name": "search_emails",
+    "description": "Search for a specific email",
+    "parameters": {
+      "query": "str",
+      "date_range": "str"
+    }
+  },
+  {
+    "name": "update_email_status",
+    "description": "Update the status or properties of email",
+    "parameters": {
+      "email_id": "str",
+      "status": "str"
+    }
+  },
+  {
+    "name": "delete_email",
+    "description": "Delete or archive email",
+    "parameters": {
+      "email_id": "str"
+    }
+  },
+  {
+    "name": "get_email_attachments",
+    "description": "Retrieve files attached to email",
+    "parameters": {
+      "email_id": "str"
+    }
+  },
+  {
+    "name": "send_or_create_calendar_event",
+    "description": "Create or send a new calendar_event",
+    "parameters": {
+      "content": "str",
+      "recipients_or_assignees": "list"
+    }
+  },
+  {
+    "name": "search_calendar_events",
+    "description": "Search for a specific calendar_event",
+    "parameters": {
+      "query": "str",
+      "date_range": "str"
+    }
+  },
+  {
+    "name": "update_calendar_event_status",
+    "description": "Update the status or properties of calendar_event",
+    "parameters": {
+      "calendar_event_id": "str",
+      "status": "str"
+    }
+  },
+  {
+    "name": "delete_calendar_event",
+    "description": "Delete or archive calendar_event",
+    "parameters": {
+      "calendar_event_id": "str"
+    }
+  },
+  {
+    "name": "get_calendar_event_attachments",
+    "description": "Retrieve files attached to calendar_event",
+    "parameters": {
+      "calendar_event_id": "str"
+    }
+  },
+  {
+    "name": "send_or_create_slack_message",
+    "description": "Create or send a new slack_message",
+    "parameters": {
+      "content": "str",
+      "recipients_or_assignees": "list"
+    }
+  },
+  {
+    "name": "search_slack_messages",
+    "description": "Search for a specific slack_message",
+    "parameters": {
+      "query": "str",
+      "date_range": "str"
+    }
+  },
+  {
+    "name": "update_slack_message_status",
+    "description": "Update the status or properties of slack_message",
+    "parameters": {
+      "slack_message_id": "str",
+      "status": "str"
+    }
+  },
+  {
+    "name": "delete_slack_message",
+    "description": "Delete or archive slack_message",
+    "parameters": {
+      "slack_message_id": "str"
+    }
+  },
+  {
+    "name": "get_slack_message_attachments",
+    "description": "Retrieve files attached to slack_message",
+    "parameters": {
+      "slack_message_id": "str"
+    }
+  },
+  {
+    "name": "send_or_create_notion_page",
+    "description": "Create or send a new notion_page",
+    "parameters": {
+      "content": "str",
+      "recipients_or_assignees": "list"
+    }
+  },
+  {
+    "name": "search_notion_pages",
+    "description": "Search for a specific notion_page",
+    "parameters": {
+      "query": "str",
+      "date_range": "str"
+    }
+  },
+  {
+    "name": "update_notion_page_status",
+    "description": "Update the status or properties of notion_page",
+    "parameters": {
+      "notion_page_id": "str",
+      "status": "str"
+    }
+  },
+  {
+    "name": "delete_notion_page",
+    "description": "Delete or archive notion_page",
+    "parameters": {
+      "notion_page_id": "str"
+    }
+  },
+  {
+    "name": "get_notion_page_attachments",
+    "description": "Retrieve files attached to notion_page",
+    "parameters": {
+      "notion_page_id": "str"
+    }
+  },
+  {
+    "name": "send_or_create_jira_issue",
+    "description": "Create or send a new jira_issue",
+    "parameters": {
+      "content": "str",
+      "recipients_or_assignees": "list"
+    }
+  },
+  {
+    "name": "search_jira_issues",
+    "description": "Search for a specific jira_issue",
+    "parameters": {
+      "query": "str",
+      "date_range": "str"
+    }
+  },
+  {
+    "name": "update_jira_issue_status",
+    "description": "Update the status or properties of jira_issue",
+    "parameters": {
+      "jira_issue_id": "str",
+      "status": "str"
+    }
+  },
+  {
+    "name": "delete_jira_issue",
+    "description": "Delete or archive jira_issue",
+    "parameters": {
+      "jira_issue_id": "str"
+    }
+  },
+  {
+    "name": "get_jira_issue_attachments",
+    "description": "Retrieve files attached to jira_issue",
+    "parameters": {
+      "jira_issue_id": "str"
+    }
+  },
+  {
+    "name": "send_or_create_salesforce_lead",
+    "description": "Create or send a new salesforce_lead",
+    "parameters": {
+      "content": "str",
+      "recipients_or_assignees": "list"
+    }
+  },
+  {
+    "name": "search_salesforce_leads",
+    "description": "Search for a specific salesforce_lead",
+    "parameters": {
+      "query": "str",
+      "date_range": "str"
+    }
+  },
+  {
+    "name": "update_salesforce_lead_status",
+    "description": "Update the status or properties of salesforce_lead",
+    "parameters": {
+      "salesforce_lead_id": "str",
+      "status": "str"
+    }
+  },
+  {
+    "name": "delete_salesforce_lead",
+    "description": "Delete or archive salesforce_lead",
+    "parameters": {
+      "salesforce_lead_id": "str"
+    }
+  },
+  {
+    "name": "get_salesforce_lead_attachments",
+    "description": "Retrieve files attached to salesforce_lead",
+    "parameters": {
+      "salesforce_lead_id": "str"
+    }
+  },
+  {
+    "name": "send_or_create_hubspot_contact",
+    "description": "Create or send a new hubspot_contact",
+    "parameters": {
+      "content": "str",
+      "recipients_or_assignees": "list"
+    }
+  },
+  {
+    "name": "search_hubspot_contacts",
+    "description": "Search for a specific hubspot_contact",
+    "parameters": {
+      "query": "str",
+      "date_range": "str"
+    }
+  },
+  {
+    "name": "update_hubspot_contact_status",
+    "description": "Update the status or properties of hubspot_contact",
+    "parameters": {
+      "hubspot_contact_id": "str",
+      "status": "str"
+    }
+  },
+  {
+    "name": "delete_hubspot_contact",
+    "description": "Delete or archive hubspot_contact",
+    "parameters": {
+      "hubspot_contact_id": "str"
+    }
+  },
+  {
+    "name": "get_hubspot_contact_attachments",
+    "description": "Retrieve files attached to hubspot_contact",
+    "parameters": {
+      "hubspot_contact_id": "str"
+    }
+  },
+  {
+    "name": "send_or_create_asana_task",
+    "description": "Create or send a new asana_task",
+    "parameters": {
+      "content": "str",
+      "recipients_or_assignees": "list"
+    }
+  },
+  {
+    "name": "search_asana_tasks",
+    "description": "Search for a specific asana_task",
+    "parameters": {
+      "query": "str",
+      "date_range": "str"
+    }
+  },
+  {
+    "name": "update_asana_task_status",
+    "description": "Update the status or properties of asana_task",
+    "parameters": {
+      "asana_task_id": "str",
+      "status": "str"
+    }
+  },
+  {
+    "name": "delete_asana_task",
+    "description": "Delete or archive asana_task",
+    "parameters": {
+      "asana_task_id": "str"
+    }
+  },
+  {
+    "name": "get_asana_task_attachments",
+    "description": "Retrieve files attached to asana_task",
+    "parameters": {
+      "asana_task_id": "str"
+    }
+  },
+  {
+    "name": "get_thermostat_status",
+    "description": "Check current state of thermostat",
+    "parameters": {
+      "device_id": "str"
+    }
+  },
+  {
+    "name": "turn_on_thermostat",
+    "description": "Activate the thermostat",
+    "parameters": {
+      "device_id": "str"
+    }
+  },
+  {
+    "name": "turn_off_thermostat",
+    "description": "Deactivate the thermostat",
+    "parameters": {
+      "device_id": "str"
+    }
+  },
+  {
+    "name": "configure_thermostat",
+    "description": "Change settings of thermostat",
+    "parameters": {
+      "device_id": "str",
+      "settings": "dict"
+    }
+  },
+  {
+    "name": "get_thermostat_battery_level",
+    "description": "Check battery percentage of thermostat",
+    "parameters": {
+      "device_id": "str"
+    }
+  },
+  {
+    "name": "get_light_bulb_status",
+    "description": "Check current state of light_bulb",
+    "parameters": {
+      "device_id": "str"
+    }
+  },
+  {
+    "name": "turn_on_light_bulb",
+    "description": "Activate the light_bulb",
+    "parameters": {
+      "device_id": "str"
+    }
+  },
+  {
+    "name": "turn_off_light_bulb",
+    "description": "Deactivate the light_bulb",
+    "parameters": {
+      "device_id": "str"
+    }
+  },
+  {
+    "name": "configure_light_bulb",
+    "description": "Change settings of light_bulb",
+    "parameters": {
+      "device_id": "str",
+      "settings": "dict"
+    }
+  },
+  {
+    "name": "get_light_bulb_battery_level",
+    "description": "Check battery percentage of light_bulb",
+    "parameters": {
+      "device_id": "str"
+    }
+  },
+  {
+    "name": "get_security_camera_status",
+    "description": "Check current state of security_camera",
+    "parameters": {
+      "device_id": "str"
+    }
+  },
+  {
+    "name": "turn_on_security_camera",
+    "description": "Activate the security_camera",
+    "parameters": {
+      "device_id": "str"
+    }
+  },
+  {
+    "name": "turn_off_security_camera",
+    "description": "Deactivate the security_camera",
+    "parameters": {
+      "device_id": "str"
+    }
+  },
+  {
+    "name": "configure_security_camera",
+    "description": "Change settings of security_camera",
+    "parameters": {
+      "device_id": "str",
+      "settings": "dict"
+    }
+  },
+  {
+    "name": "get_security_camera_battery_level",
+    "description": "Check battery percentage of security_camera",
+    "parameters": {
+      "device_id": "str"
+    }
+  },
+  {
+    "name": "get_door_lock_status",
+    "description": "Check current state of door_lock",
+    "parameters": {
+      "device_id": "str"
+    }
+  },
+  {
+    "name": "turn_on_door_lock",
+    "description": "Activate the door_lock",
+    "parameters": {
+      "device_id": "str"
+    }
+  },
+  {
+    "name": "turn_off_door_lock",
+    "description": "Deactivate the door_lock",
+    "parameters": {
+      "device_id": "str"
+    }
+  },
+  {
+    "name": "configure_door_lock",
+    "description": "Change settings of door_lock",
+    "parameters": {
+      "device_id": "str",
+      "settings": "dict"
+    }
+  },
+  {
+    "name": "get_door_lock_battery_level",
+    "description": "Check battery percentage of door_lock",
+    "parameters": {
+      "device_id": "str"
+    }
+  },
+  {
+    "name": "get_smart_speaker_status",
+    "description": "Check current state of smart_speaker",
+    "parameters": {
+      "device_id": "str"
+    }
+  },
+  {
+    "name": "turn_on_smart_speaker",
+    "description": "Activate the smart_speaker",
+    "parameters": {
+      "device_id": "str"
+    }
+  },
+  {
+    "name": "turn_off_smart_speaker",
+    "description": "Deactivate the smart_speaker",
+    "parameters": {
+      "device_id": "str"
+    }
+  },
+  {
+    "name": "configure_smart_speaker",
+    "description": "Change settings of smart_speaker",
+    "parameters": {
+      "device_id": "str",
+      "settings": "dict"
+    }
+  },
+  {
+    "name": "get_smart_speaker_battery_level",
+    "description": "Check battery percentage of smart_speaker",
+    "parameters": {
+      "device_id": "str"
+    }
+  },
+  {
+    "name": "get_robot_vacuum_status",
+    "description": "Check current state of robot_vacuum",
+    "parameters": {
+      "device_id": "str"
+    }
+  },
+  {
+    "name": "turn_on_robot_vacuum",
+    "description": "Activate the robot_vacuum",
+    "parameters": {
+      "device_id": "str"
+    }
+  },
+  {
+    "name": "turn_off_robot_vacuum",
+    "description": "Deactivate the robot_vacuum",
+    "parameters": {
+      "device_id": "str"
+    }
+  },
+  {
+    "name": "configure_robot_vacuum",
+    "description": "Change settings of robot_vacuum",
+    "parameters": {
+      "device_id": "str",
+      "settings": "dict"
+    }
+  },
+  {
+    "name": "get_robot_vacuum_battery_level",
+    "description": "Check battery percentage of robot_vacuum",
+    "parameters": {
+      "device_id": "str"
+    }
+  },
+  {
+    "name": "get_garage_door_status",
+    "description": "Check current state of garage_door",
+    "parameters": {
+      "device_id": "str"
+    }
+  },
+  {
+    "name": "turn_on_garage_door",
+    "description": "Activate the garage_door",
+    "parameters": {
+      "device_id": "str"
+    }
+  },
+  {
+    "name": "turn_off_garage_door",
+    "description": "Deactivate the garage_door",
+    "parameters": {
+      "device_id": "str"
+    }
+  },
+  {
+    "name": "configure_garage_door",
+    "description": "Change settings of garage_door",
+    "parameters": {
+      "device_id": "str",
+      "settings": "dict"
+    }
+  },
+  {
+    "name": "get_garage_door_battery_level",
+    "description": "Check battery percentage of garage_door",
+    "parameters": {
+      "device_id": "str"
+    }
+  },
+  {
+    "name": "get_air_purifier_status",
+    "description": "Check current state of air_purifier",
+    "parameters": {
+      "device_id": "str"
+    }
+  },
+  {
+    "name": "turn_on_air_purifier",
+    "description": "Activate the air_purifier",
+    "parameters": {
+      "device_id": "str"
+    }
+  },
+  {
+    "name": "turn_off_air_purifier",
+    "description": "Deactivate the air_purifier",
+    "parameters": {
+      "device_id": "str"
+    }
+  },
+  {
+    "name": "configure_air_purifier",
+    "description": "Change settings of air_purifier",
+    "parameters": {
+      "device_id": "str",
+      "settings": "dict"
+    }
+  },
+  {
+    "name": "get_air_purifier_battery_level",
+    "description": "Check battery percentage of air_purifier",
+    "parameters": {
+      "device_id": "str"
+    }
+  },
+  {
+    "name": "get_product_details",
+    "description": "Retrieve details for product",
+    "parameters": {
+      "product_id": "str"
+    }
+  },
+  {
+    "name": "list_products",
+    "description": "List products with pagination",
+    "parameters": {
+      "limit": "int",
+      "page": "int"
+    }
+  },
+  {
+    "name": "create_product",
+    "description": "Create a new product record",
+    "parameters": {
+      "data": "dict"
+    }
+  },
+  {
+    "name": "update_product",
+    "description": "Modify existing product",
+    "parameters": {
+      "product_id": "str",
+      "updates": "dict"
+    }
+  },
+  {
+    "name": "calculate_product_tax_or_fee",
+    "description": "Calculate taxes/fees associated with product",
+    "parameters": {
+      "product_id": "str",
+      "location": "str"
+    }
+  },
+  {
+    "name": "get_shopping_cart_details",
+    "description": "Retrieve details for shopping_cart",
+    "parameters": {
+      "shopping_cart_id": "str"
+    }
+  },
+  {
+    "name": "list_shopping_carts",
+    "description": "List shopping_carts with pagination",
+    "parameters": {
+      "limit": "int",
+      "page": "int"
+    }
+  },
+  {
+    "name": "create_shopping_cart",
+    "description": "Create a new shopping_cart record",
+    "parameters": {
+      "data": "dict"
+    }
+  },
+  {
+    "name": "update_shopping_cart",
+    "description": "Modify existing shopping_cart",
+    "parameters": {
+      "shopping_cart_id": "str",
+      "updates": "dict"
+    }
+  },
+  {
+    "name": "calculate_shopping_cart_tax_or_fee",
+    "description": "Calculate taxes/fees associated with shopping_cart",
+    "parameters": {
+      "shopping_cart_id": "str",
+      "location": "str"
+    }
+  },
+  {
+    "name": "get_customer_order_details",
+    "description": "Retrieve details for customer_order",
+    "parameters": {
+      "customer_order_id": "str"
+    }
+  },
+  {
+    "name": "list_customer_orders",
+    "description": "List customer_orders with pagination",
+    "parameters": {
+      "limit": "int",
+      "page": "int"
+    }
+  },
+  {
+    "name": "create_customer_order",
+    "description": "Create a new customer_order record",
+    "parameters": {
+      "data": "dict"
+    }
+  },
+  {
+    "name": "update_customer_order",
+    "description": "Modify existing customer_order",
+    "parameters": {
+      "customer_order_id": "str",
+      "updates": "dict"
+    }
+  },
+  {
+    "name": "calculate_customer_order_tax_or_fee",
+    "description": "Calculate taxes/fees associated with customer_order",
+    "parameters": {
+      "customer_order_id": "str",
+      "location": "str"
+    }
+  },
+  {
+    "name": "get_shipping_label_details",
+    "description": "Retrieve details for shipping_label",
+    "parameters": {
+      "shipping_label_id": "str"
+    }
+  },
+  {
+    "name": "list_shipping_labels",
+    "description": "List shipping_labels with pagination",
+    "parameters": {
+      "limit": "int",
+      "page": "int"
+    }
+  },
+  {
+    "name": "create_shipping_label",
+    "description": "Create a new shipping_label record",
+    "parameters": {
+      "data": "dict"
+    }
+  },
+  {
+    "name": "update_shipping_label",
+    "description": "Modify existing shipping_label",
+    "parameters": {
+      "shipping_label_id": "str",
+      "updates": "dict"
+    }
+  },
+  {
+    "name": "calculate_shipping_label_tax_or_fee",
+    "description": "Calculate taxes/fees associated with shipping_label",
+    "parameters": {
+      "shipping_label_id": "str",
+      "location": "str"
+    }
+  },
+  {
+    "name": "get_inventory_item_details",
+    "description": "Retrieve details for inventory_item",
+    "parameters": {
+      "inventory_item_id": "str"
+    }
+  },
+  {
+    "name": "list_inventory_items",
+    "description": "List inventory_items with pagination",
+    "parameters": {
+      "limit": "int",
+      "page": "int"
+    }
+  },
+  {
+    "name": "create_inventory_item",
+    "description": "Create a new inventory_item record",
+    "parameters": {
+      "data": "dict"
+    }
+  },
+  {
+    "name": "update_inventory_item",
+    "description": "Modify existing inventory_item",
+    "parameters": {
+      "inventory_item_id": "str",
+      "updates": "dict"
+    }
+  },
+  {
+    "name": "calculate_inventory_item_tax_or_fee",
+    "description": "Calculate taxes/fees associated with inventory_item",
+    "parameters": {
+      "inventory_item_id": "str",
+      "location": "str"
+    }
+  },
+  {
+    "name": "get_discount_code_details",
+    "description": "Retrieve details for discount_code",
+    "parameters": {
+      "discount_code_id": "str"
+    }
+  },
+  {
+    "name": "list_discount_codes",
+    "description": "List discount_codes with pagination",
+    "parameters": {
+      "limit": "int",
+      "page": "int"
+    }
+  },
+  {
+    "name": "create_discount_code",
+    "description": "Create a new discount_code record",
+    "parameters": {
+      "data": "dict"
+    }
+  },
+  {
+    "name": "update_discount_code",
+    "description": "Modify existing discount_code",
+    "parameters": {
+      "discount_code_id": "str",
+      "updates": "dict"
+    }
+  },
+  {
+    "name": "calculate_discount_code_tax_or_fee",
+    "description": "Calculate taxes/fees associated with discount_code",
+    "parameters": {
+      "discount_code_id": "str",
+      "location": "str"
+    }
+  },
+  {
+    "name": "get_payment_intent_details",
+    "description": "Retrieve details for payment_intent",
+    "parameters": {
+      "payment_intent_id": "str"
+    }
+  },
+  {
+    "name": "list_payment_intents",
+    "description": "List payment_intents with pagination",
+    "parameters": {
+      "limit": "int",
+      "page": "int"
+    }
+  },
+  {
+    "name": "create_payment_intent",
+    "description": "Create a new payment_intent record",
+    "parameters": {
+      "data": "dict"
+    }
+  },
+  {
+    "name": "update_payment_intent",
+    "description": "Modify existing payment_intent",
+    "parameters": {
+      "payment_intent_id": "str",
+      "updates": "dict"
+    }
+  },
+  {
+    "name": "calculate_payment_intent_tax_or_fee",
+    "description": "Calculate taxes/fees associated with payment_intent",
+    "parameters": {
+      "payment_intent_id": "str",
+      "location": "str"
+    }
+  },
+  {
+    "name": "get_refund_details",
+    "description": "Retrieve details for refund",
+    "parameters": {
+      "refund_id": "str"
+    }
+  },
+  {
+    "name": "list_refunds",
+    "description": "List refunds with pagination",
+    "parameters": {
+      "limit": "int",
+      "page": "int"
+    }
+  },
+  {
+    "name": "create_refund",
+    "description": "Create a new refund record",
+    "parameters": {
+      "data": "dict"
+    }
+  },
+  {
+    "name": "update_refund",
+    "description": "Modify existing refund",
+    "parameters": {
+      "refund_id": "str",
+      "updates": "dict"
+    }
+  },
+  {
+    "name": "calculate_refund_tax_or_fee",
+    "description": "Calculate taxes/fees associated with refund",
+    "parameters": {
+      "refund_id": "str",
+      "location": "str"
+    }
+  },
+  {
+    "name": "search_flights",
+    "description": "Search or filter flights in the Travel system",
+    "parameters": {
+      "query": "str",
+      "filters": "dict",
+      "limit": "int"
+    }
+  },
+  {
+    "name": "get_flight_details",
+    "description": "Get comprehensive details for a specific flight",
+    "parameters": {
+      "flight_id": "str"
+    }
+  },
+  {
+    "name": "create_flight",
+    "description": "Create a new flight record",
+    "parameters": {
+      "data": "dict"
+    }
+  },
+  {
+    "name": "update_flight",
+    "description": "Update an existing flight",
+    "parameters": {
+      "flight_id": "str",
+      "updates": "dict"
+    }
+  },
+  {
+    "name": "delete_or_cancel_flight",
+    "description": "Remove, archive, or cancel a flight",
+    "parameters": {
+      "flight_id": "str",
+      "reason": "str"
+    }
+  },
+  {
+    "name": "search_hotels",
+    "description": "Search or filter hotels in the Travel system",
+    "parameters": {
+      "query": "str",
+      "filters": "dict",
+      "limit": "int"
+    }
+  },
+  {
+    "name": "get_hotel_details",
+    "description": "Get comprehensive details for a specific hotel",
+    "parameters": {
+      "hotel_id": "str"
+    }
+  },
+  {
+    "name": "create_hotel",
+    "description": "Create a new hotel record",
+    "parameters": {
+      "data": "dict"
+    }
+  },
+  {
+    "name": "update_hotel",
+    "description": "Update an existing hotel",
+    "parameters": {
+      "hotel_id": "str",
+      "updates": "dict"
+    }
+  },
+  {
+    "name": "delete_or_cancel_hotel",
+    "description": "Remove, archive, or cancel a hotel",
+    "parameters": {
+      "hotel_id": "str",
+      "reason": "str"
+    }
+  },
+  {
+    "name": "search_car_rentals",
+    "description": "Search or filter car_rentals in the Travel system",
+    "parameters": {
+      "query": "str",
+      "filters": "dict",
+      "limit": "int"
+    }
+  },
+  {
+    "name": "get_car_rental_details",
+    "description": "Get comprehensive details for a specific car_rental",
+    "parameters": {
+      "car_rental_id": "str"
+    }
+  },
+  {
+    "name": "create_car_rental",
+    "description": "Create a new car_rental record",
+    "parameters": {
+      "data": "dict"
+    }
+  },
+  {
+    "name": "update_car_rental",
+    "description": "Update an existing car_rental",
+    "parameters": {
+      "car_rental_id": "str",
+      "updates": "dict"
+    }
+  },
+  {
+    "name": "delete_or_cancel_car_rental",
+    "description": "Remove, archive, or cancel a car_rental",
+    "parameters": {
+      "car_rental_id": "str",
+      "reason": "str"
+    }
+  },
+  {
+    "name": "search_restaurants",
+    "description": "Search or filter restaurants in the Travel system",
+    "parameters": {
+      "query": "str",
+      "filters": "dict",
+      "limit": "int"
+    }
+  },
+  {
+    "name": "get_restaurant_details",
+    "description": "Get comprehensive details for a specific restaurant",
+    "parameters": {
+      "restaurant_id": "str"
+    }
+  },
+  {
+    "name": "create_restaurant",
+    "description": "Create a new restaurant record",
+    "parameters": {
+      "data": "dict"
+    }
+  },
+  {
+    "name": "update_restaurant",
+    "description": "Update an existing restaurant",
+    "parameters": {
+      "restaurant_id": "str",
+      "updates": "dict"
+    }
+  },
+  {
+    "name": "delete_or_cancel_restaurant",
+    "description": "Remove, archive, or cancel a restaurant",
+    "parameters": {
+      "restaurant_id": "str",
+      "reason": "str"
+    }
+  },
+  {
+    "name": "search_attractions",
+    "description": "Search or filter attractions in the Travel system",
+    "parameters": {
+      "query": "str",
+      "filters": "dict",
+      "limit": "int"
+    }
+  },
+  {
+    "name": "get_attraction_details",
+    "description": "Get comprehensive details for a specific attraction",
+    "parameters": {
+      "attraction_id": "str"
+    }
+  },
+  {
+    "name": "create_attraction",
+    "description": "Create a new attraction record",
+    "parameters": {
+      "data": "dict"
+    }
+  },
+  {
+    "name": "update_attraction",
+    "description": "Update an existing attraction",
+    "parameters": {
+      "attraction_id": "str",
+      "updates": "dict"
+    }
+  },
+  {
+    "name": "delete_or_cancel_attraction",
+    "description": "Remove, archive, or cancel a attraction",
+    "parameters": {
+      "attraction_id": "str",
+      "reason": "str"
+    }
+  },
+  {
+    "name": "search_employees",
+    "description": "Search or filter employees in the HR system",
+    "parameters": {
+      "query": "str",
+      "filters": "dict",
+      "limit": "int"
+    }
+  },
+  {
+    "name": "get_employee_details",
+    "description": "Get comprehensive details for a specific employee",
+    "parameters": {
+      "employee_id": "str"
+    }
+  },
+  {
+    "name": "create_employee",
+    "description": "Create a new employee record",
+    "parameters": {
+      "data": "dict"
+    }
+  },
+  {
+    "name": "update_employee",
+    "description": "Update an existing employee",
+    "parameters": {
+      "employee_id": "str",
+      "updates": "dict"
+    }
+  },
+  {
+    "name": "delete_or_cancel_employee",
+    "description": "Remove, archive, or cancel a employee",
+    "parameters": {
+      "employee_id": "str",
+      "reason": "str"
+    }
+  },
+  {
+    "name": "search_candidates",
+    "description": "Search or filter candidates in the HR system",
+    "parameters": {
+      "query": "str",
+      "filters": "dict",
+      "limit": "int"
+    }
+  },
+  {
+    "name": "get_candidate_details",
+    "description": "Get comprehensive details for a specific candidate",
+    "parameters": {
+      "candidate_id": "str"
+    }
+  },
+  {
+    "name": "create_candidate",
+    "description": "Create a new candidate record",
+    "parameters": {
+      "data": "dict"
+    }
+  },
+  {
+    "name": "update_candidate",
+    "description": "Update an existing candidate",
+    "parameters": {
+      "candidate_id": "str",
+      "updates": "dict"
+    }
+  },
+  {
+    "name": "delete_or_cancel_candidate",
+    "description": "Remove, archive, or cancel a candidate",
+    "parameters": {
+      "candidate_id": "str",
+      "reason": "str"
+    }
+  },
+  {
+    "name": "search_interviews",
+    "description": "Search or filter interviews in the HR system",
+    "parameters": {
+      "query": "str",
+      "filters": "dict",
+      "limit": "int"
+    }
+  },
+  {
+    "name": "get_interview_details",
+    "description": "Get comprehensive details for a specific interview",
+    "parameters": {
+      "interview_id": "str"
+    }
+  },
+  {
+    "name": "create_interview",
+    "description": "Create a new interview record",
+    "parameters": {
+      "data": "dict"
+    }
+  },
+  {
+    "name": "update_interview",
+    "description": "Update an existing interview",
+    "parameters": {
+      "interview_id": "str",
+      "updates": "dict"
+    }
+  },
+  {
+    "name": "delete_or_cancel_interview",
+    "description": "Remove, archive, or cancel a interview",
+    "parameters": {
+      "interview_id": "str",
+      "reason": "str"
+    }
+  },
+  {
+    "name": "search_payrolls",
+    "description": "Search or filter payrolls in the HR system",
+    "parameters": {
+      "query": "str",
+      "filters": "dict",
+      "limit": "int"
+    }
+  },
+  {
+    "name": "get_payroll_details",
+    "description": "Get comprehensive details for a specific payroll",
+    "parameters": {
+      "payroll_id": "str"
+    }
+  },
+  {
+    "name": "create_payroll",
+    "description": "Create a new payroll record",
+    "parameters": {
+      "data": "dict"
+    }
+  },
+  {
+    "name": "update_payroll",
+    "description": "Update an existing payroll",
+    "parameters": {
+      "payroll_id": "str",
+      "updates": "dict"
+    }
+  },
+  {
+    "name": "delete_or_cancel_payroll",
+    "description": "Remove, archive, or cancel a payroll",
+    "parameters": {
+      "payroll_id": "str",
+      "reason": "str"
+    }
+  },
+  {
+    "name": "search_time_offs",
+    "description": "Search or filter time_offs in the HR system",
+    "parameters": {
+      "query": "str",
+      "filters": "dict",
+      "limit": "int"
+    }
+  },
+  {
+    "name": "get_time_off_details",
+    "description": "Get comprehensive details for a specific time_off",
+    "parameters": {
+      "time_off_id": "str"
+    }
+  },
+  {
+    "name": "create_time_off",
+    "description": "Create a new time_off record",
+    "parameters": {
+      "data": "dict"
+    }
+  },
+  {
+    "name": "update_time_off",
+    "description": "Update an existing time_off",
+    "parameters": {
+      "time_off_id": "str",
+      "updates": "dict"
+    }
+  },
+  {
+    "name": "delete_or_cancel_time_off",
+    "description": "Remove, archive, or cancel a time_off",
+    "parameters": {
+      "time_off_id": "str",
+      "reason": "str"
+    }
+  },
+  {
+    "name": "search_patients",
+    "description": "Search or filter patients in the Healthcare system",
+    "parameters": {
+      "query": "str",
+      "filters": "dict",
+      "limit": "int"
+    }
+  },
+  {
+    "name": "get_patient_details",
+    "description": "Get comprehensive details for a specific patient",
+    "parameters": {
+      "patient_id": "str"
+    }
+  },
+  {
+    "name": "create_patient",
+    "description": "Create a new patient record",
+    "parameters": {
+      "data": "dict"
+    }
+  },
+  {
+    "name": "update_patient",
+    "description": "Update an existing patient",
+    "parameters": {
+      "patient_id": "str",
+      "updates": "dict"
+    }
+  },
+  {
+    "name": "delete_or_cancel_patient",
+    "description": "Remove, archive, or cancel a patient",
+    "parameters": {
+      "patient_id": "str",
+      "reason": "str"
+    }
+  },
+  {
+    "name": "search_prescriptions",
+    "description": "Search or filter prescriptions in the Healthcare system",
+    "parameters": {
+      "query": "str",
+      "filters": "dict",
+      "limit": "int"
+    }
+  },
+  {
+    "name": "get_prescription_details",
+    "description": "Get comprehensive details for a specific prescription",
+    "parameters": {
+      "prescription_id": "str"
+    }
+  },
+  {
+    "name": "create_prescription",
+    "description": "Create a new prescription record",
+    "parameters": {
+      "data": "dict"
+    }
+  },
+  {
+    "name": "update_prescription",
+    "description": "Update an existing prescription",
+    "parameters": {
+      "prescription_id": "str",
+      "updates": "dict"
+    }
+  },
+  {
+    "name": "delete_or_cancel_prescription",
+    "description": "Remove, archive, or cancel a prescription",
+    "parameters": {
+      "prescription_id": "str",
+      "reason": "str"
+    }
+  },
+  {
+    "name": "search_lab_results",
+    "description": "Search or filter lab_results in the Healthcare system",
+    "parameters": {
+      "query": "str",
+      "filters": "dict",
+      "limit": "int"
+    }
+  },
+  {
+    "name": "get_lab_result_details",
+    "description": "Get comprehensive details for a specific lab_result",
+    "parameters": {
+      "lab_result_id": "str"
+    }
+  },
+  {
+    "name": "create_lab_result",
+    "description": "Create a new lab_result record",
+    "parameters": {
+      "data": "dict"
+    }
+  },
+  {
+    "name": "update_lab_result",
+    "description": "Update an existing lab_result",
+    "parameters": {
+      "lab_result_id": "str",
+      "updates": "dict"
+    }
+  },
+  {
+    "name": "delete_or_cancel_lab_result",
+    "description": "Remove, archive, or cancel a lab_result",
+    "parameters": {
+      "lab_result_id": "str",
+      "reason": "str"
+    }
+  },
+  {
+    "name": "search_appointments",
+    "description": "Search or filter appointments in the Healthcare system",
+    "parameters": {
+      "query": "str",
+      "filters": "dict",
+      "limit": "int"
+    }
+  },
+  {
+    "name": "get_appointment_details",
+    "description": "Get comprehensive details for a specific appointment",
+    "parameters": {
+      "appointment_id": "str"
+    }
+  },
+  {
+    "name": "create_appointment",
+    "description": "Create a new appointment record",
+    "parameters": {
+      "data": "dict"
+    }
+  },
+  {
+    "name": "update_appointment",
+    "description": "Update an existing appointment",
+    "parameters": {
+      "appointment_id": "str",
+      "updates": "dict"
+    }
+  },
+  {
+    "name": "delete_or_cancel_appointment",
+    "description": "Remove, archive, or cancel a appointment",
+    "parameters": {
+      "appointment_id": "str",
+      "reason": "str"
+    }
+  },
+  {
+    "name": "search_insurance_claims",
+    "description": "Search or filter insurance_claims in the Healthcare system",
+    "parameters": {
+      "query": "str",
+      "filters": "dict",
+      "limit": "int"
+    }
+  },
+  {
+    "name": "get_insurance_claim_details",
+    "description": "Get comprehensive details for a specific insurance_claim",
+    "parameters": {
+      "insurance_claim_id": "str"
+    }
+  },
+  {
+    "name": "create_insurance_claim",
+    "description": "Create a new insurance_claim record",
+    "parameters": {
+      "data": "dict"
+    }
+  },
+  {
+    "name": "update_insurance_claim",
+    "description": "Update an existing insurance_claim",
+    "parameters": {
+      "insurance_claim_id": "str",
+      "updates": "dict"
+    }
+  },
+  {
+    "name": "delete_or_cancel_insurance_claim",
+    "description": "Remove, archive, or cancel a insurance_claim",
+    "parameters": {
+      "insurance_claim_id": "str",
+      "reason": "str"
+    }
+  },
+  {
+    "name": "search_movies",
+    "description": "Search or filter movies in the Media system",
+    "parameters": {
+      "query": "str",
+      "filters": "dict",
+      "limit": "int"
+    }
+  },
+  {
+    "name": "get_movie_details",
+    "description": "Get comprehensive details for a specific movie",
+    "parameters": {
+      "movie_id": "str"
+    }
+  },
+  {
+    "name": "create_movie",
+    "description": "Create a new movie record",
+    "parameters": {
+      "data": "dict"
+    }
+  },
+  {
+    "name": "update_movie",
+    "description": "Update an existing movie",
+    "parameters": {
+      "movie_id": "str",
+      "updates": "dict"
+    }
+  },
+  {
+    "name": "delete_or_cancel_movie",
+    "description": "Remove, archive, or cancel a movie",
+    "parameters": {
+      "movie_id": "str",
+      "reason": "str"
+    }
+  },
+  {
+    "name": "search_songs",
+    "description": "Search or filter songs in the Media system",
+    "parameters": {
+      "query": "str",
+      "filters": "dict",
+      "limit": "int"
+    }
+  },
+  {
+    "name": "get_song_details",
+    "description": "Get comprehensive details for a specific song",
+    "parameters": {
+      "song_id": "str"
+    }
+  },
+  {
+    "name": "create_song",
+    "description": "Create a new song record",
+    "parameters": {
+      "data": "dict"
+    }
+  },
+  {
+    "name": "update_song",
+    "description": "Update an existing song",
+    "parameters": {
+      "song_id": "str",
+      "updates": "dict"
+    }
+  },
+  {
+    "name": "delete_or_cancel_song",
+    "description": "Remove, archive, or cancel a song",
+    "parameters": {
+      "song_id": "str",
+      "reason": "str"
+    }
+  },
+  {
+    "name": "search_podcasts",
+    "description": "Search or filter podcasts in the Media system",
+    "parameters": {
+      "query": "str",
+      "filters": "dict",
+      "limit": "int"
+    }
+  },
+  {
+    "name": "get_podcast_details",
+    "description": "Get comprehensive details for a specific podcast",
+    "parameters": {
+      "podcast_id": "str"
+    }
+  },
+  {
+    "name": "create_podcast",
+    "description": "Create a new podcast record",
+    "parameters": {
+      "data": "dict"
+    }
+  },
+  {
+    "name": "update_podcast",
+    "description": "Update an existing podcast",
+    "parameters": {
+      "podcast_id": "str",
+      "updates": "dict"
+    }
+  },
+  {
+    "name": "delete_or_cancel_podcast",
+    "description": "Remove, archive, or cancel a podcast",
+    "parameters": {
+      "podcast_id": "str",
+      "reason": "str"
+    }
+  },
+  {
+    "name": "search_books",
+    "description": "Search or filter books in the Media system",
+    "parameters": {
+      "query": "str",
+      "filters": "dict",
+      "limit": "int"
+    }
+  },
+  {
+    "name": "get_book_details",
+    "description": "Get comprehensive details for a specific book",
+    "parameters": {
+      "book_id": "str"
+    }
+  },
+  {
+    "name": "create_book",
+    "description": "Create a new book record",
+    "parameters": {
+      "data": "dict"
+    }
+  },
+  {
+    "name": "update_book",
+    "description": "Update an existing book",
+    "parameters": {
+      "book_id": "str",
+      "updates": "dict"
+    }
+  },
+  {
+    "name": "delete_or_cancel_book",
+    "description": "Remove, archive, or cancel a book",
+    "parameters": {
+      "book_id": "str",
+      "reason": "str"
+    }
+  },
+  {
+    "name": "search_event_tickets",
+    "description": "Search or filter event_tickets in the Media system",
+    "parameters": {
+      "query": "str",
+      "filters": "dict",
+      "limit": "int"
+    }
+  },
+  {
+    "name": "get_event_ticket_details",
+    "description": "Get comprehensive details for a specific event_ticket",
+    "parameters": {
+      "event_ticket_id": "str"
+    }
+  },
+  {
+    "name": "create_event_ticket",
+    "description": "Create a new event_ticket record",
+    "parameters": {
+      "data": "dict"
+    }
+  },
+  {
+    "name": "update_event_ticket",
+    "description": "Update an existing event_ticket",
+    "parameters": {
+      "event_ticket_id": "str",
+      "updates": "dict"
+    }
+  },
+  {
+    "name": "delete_or_cancel_event_ticket",
+    "description": "Remove, archive, or cancel a event_ticket",
+    "parameters": {
+      "event_ticket_id": "str",
+      "reason": "str"
+    }
+  },
+  {
+    "name": "search_property_listings",
+    "description": "Search or filter property_listings in the Real_Estate system",
+    "parameters": {
+      "query": "str",
+      "filters": "dict",
+      "limit": "int"
+    }
+  },
+  {
+    "name": "get_property_listing_details",
+    "description": "Get comprehensive details for a specific property_listing",
+    "parameters": {
+      "property_listing_id": "str"
+    }
+  },
+  {
+    "name": "create_property_listing",
+    "description": "Create a new property_listing record",
+    "parameters": {
+      "data": "dict"
+    }
+  },
+  {
+    "name": "update_property_listing",
+    "description": "Update an existing property_listing",
+    "parameters": {
+      "property_listing_id": "str",
+      "updates": "dict"
+    }
+  },
+  {
+    "name": "delete_or_cancel_property_listing",
+    "description": "Remove, archive, or cancel a property_listing",
+    "parameters": {
+      "property_listing_id": "str",
+      "reason": "str"
+    }
+  },
+  {
+    "name": "search_real_estate_agents",
+    "description": "Search or filter real_estate_agents in the Real_Estate system",
+    "parameters": {
+      "query": "str",
+      "filters": "dict",
+      "limit": "int"
+    }
+  },
+  {
+    "name": "get_real_estate_agent_details",
+    "description": "Get comprehensive details for a specific real_estate_agent",
+    "parameters": {
+      "real_estate_agent_id": "str"
+    }
+  },
+  {
+    "name": "create_real_estate_agent",
+    "description": "Create a new real_estate_agent record",
+    "parameters": {
+      "data": "dict"
+    }
+  },
+  {
+    "name": "update_real_estate_agent",
+    "description": "Update an existing real_estate_agent",
+    "parameters": {
+      "real_estate_agent_id": "str",
+      "updates": "dict"
+    }
+  },
+  {
+    "name": "delete_or_cancel_real_estate_agent",
+    "description": "Remove, archive, or cancel a real_estate_agent",
+    "parameters": {
+      "real_estate_agent_id": "str",
+      "reason": "str"
+    }
+  },
+  {
+    "name": "search_mortgage_applications",
+    "description": "Search or filter mortgage_applications in the Real_Estate system",
+    "parameters": {
+      "query": "str",
+      "filters": "dict",
+      "limit": "int"
+    }
+  },
+  {
+    "name": "get_mortgage_application_details",
+    "description": "Get comprehensive details for a specific mortgage_application",
+    "parameters": {
+      "mortgage_application_id": "str"
+    }
+  },
+  {
+    "name": "create_mortgage_application",
+    "description": "Create a new mortgage_application record",
+    "parameters": {
+      "data": "dict"
+    }
+  },
+  {
+    "name": "update_mortgage_application",
+    "description": "Update an existing mortgage_application",
+    "parameters": {
+      "mortgage_application_id": "str",
+      "updates": "dict"
+    }
+  },
+  {
+    "name": "delete_or_cancel_mortgage_application",
+    "description": "Remove, archive, or cancel a mortgage_application",
+    "parameters": {
+      "mortgage_application_id": "str",
+      "reason": "str"
+    }
+  },
+  {
+    "name": "search_property_showings",
+    "description": "Search or filter property_showings in the Real_Estate system",
+    "parameters": {
+      "query": "str",
+      "filters": "dict",
+      "limit": "int"
+    }
+  },
+  {
+    "name": "get_property_showing_details",
+    "description": "Get comprehensive details for a specific property_showing",
+    "parameters": {
+      "property_showing_id": "str"
+    }
+  },
+  {
+    "name": "create_property_showing",
+    "description": "Create a new property_showing record",
+    "parameters": {
+      "data": "dict"
+    }
+  },
+  {
+    "name": "update_property_showing",
+    "description": "Update an existing property_showing",
+    "parameters": {
+      "property_showing_id": "str",
+      "updates": "dict"
+    }
+  },
+  {
+    "name": "delete_or_cancel_property_showing",
+    "description": "Remove, archive, or cancel a property_showing",
+    "parameters": {
+      "property_showing_id": "str",
+      "reason": "str"
+    }
+  },
+  {
+    "name": "search_home_inspections",
+    "description": "Search or filter home_inspections in the Real_Estate system",
+    "parameters": {
+      "query": "str",
+      "filters": "dict",
+      "limit": "int"
+    }
+  },
+  {
+    "name": "get_home_inspection_details",
+    "description": "Get comprehensive details for a specific home_inspection",
+    "parameters": {
+      "home_inspection_id": "str"
+    }
+  },
+  {
+    "name": "create_home_inspection",
+    "description": "Create a new home_inspection record",
+    "parameters": {
+      "data": "dict"
+    }
+  },
+  {
+    "name": "update_home_inspection",
+    "description": "Update an existing home_inspection",
+    "parameters": {
+      "home_inspection_id": "str",
+      "updates": "dict"
+    }
+  },
+  {
+    "name": "delete_or_cancel_home_inspection",
+    "description": "Remove, archive, or cancel a home_inspection",
+    "parameters": {
+      "home_inspection_id": "str",
+      "reason": "str"
+    }
+  },
+  {
+    "name": "search_courses",
+    "description": "Search or filter courses in the Education system",
+    "parameters": {
+      "query": "str",
+      "filters": "dict",
+      "limit": "int"
+    }
+  },
+  {
+    "name": "get_course_details",
+    "description": "Get comprehensive details for a specific course",
+    "parameters": {
+      "course_id": "str"
+    }
+  },
+  {
+    "name": "create_course",
+    "description": "Create a new course record",
+    "parameters": {
+      "data": "dict"
+    }
+  },
+  {
+    "name": "update_course",
+    "description": "Update an existing course",
+    "parameters": {
+      "course_id": "str",
+      "updates": "dict"
+    }
+  },
+  {
+    "name": "delete_or_cancel_course",
+    "description": "Remove, archive, or cancel a course",
+    "parameters": {
+      "course_id": "str",
+      "reason": "str"
+    }
+  },
+  {
+    "name": "search_student_enrollments",
+    "description": "Search or filter student_enrollments in the Education system",
+    "parameters": {
+      "query": "str",
+      "filters": "dict",
+      "limit": "int"
+    }
+  },
+  {
+    "name": "get_student_enrollment_details",
+    "description": "Get comprehensive details for a specific student_enrollment",
+    "parameters": {
+      "student_enrollment_id": "str"
+    }
+  },
+  {
+    "name": "create_student_enrollment",
+    "description": "Create a new student_enrollment record",
+    "parameters": {
+      "data": "dict"
+    }
+  },
+  {
+    "name": "update_student_enrollment",
+    "description": "Update an existing student_enrollment",
+    "parameters": {
+      "student_enrollment_id": "str",
+      "updates": "dict"
+    }
+  },
+  {
+    "name": "delete_or_cancel_student_enrollment",
+    "description": "Remove, archive, or cancel a student_enrollment",
+    "parameters": {
+      "student_enrollment_id": "str",
+      "reason": "str"
+    }
+  },
+  {
+    "name": "search_assignments",
+    "description": "Search or filter assignments in the Education system",
+    "parameters": {
+      "query": "str",
+      "filters": "dict",
+      "limit": "int"
+    }
+  },
+  {
+    "name": "get_assignment_details",
+    "description": "Get comprehensive details for a specific assignment",
+    "parameters": {
+      "assignment_id": "str"
+    }
+  },
+  {
+    "name": "create_assignment",
+    "description": "Create a new assignment record",
+    "parameters": {
+      "data": "dict"
+    }
+  },
+  {
+    "name": "update_assignment",
+    "description": "Update an existing assignment",
+    "parameters": {
+      "assignment_id": "str",
+      "updates": "dict"
+    }
+  },
+  {
+    "name": "delete_or_cancel_assignment",
+    "description": "Remove, archive, or cancel a assignment",
+    "parameters": {
+      "assignment_id": "str",
+      "reason": "str"
+    }
+  },
+  {
+    "name": "search_grades",
+    "description": "Search or filter grades in the Education system",
+    "parameters": {
+      "query": "str",
+      "filters": "dict",
+      "limit": "int"
+    }
+  },
+  {
+    "name": "get_grade_details",
+    "description": "Get comprehensive details for a specific grade",
+    "parameters": {
+      "grade_id": "str"
+    }
+  },
+  {
+    "name": "create_grade",
+    "description": "Create a new grade record",
+    "parameters": {
+      "data": "dict"
+    }
+  },
+  {
+    "name": "update_grade",
+    "description": "Update an existing grade",
+    "parameters": {
+      "grade_id": "str",
+      "updates": "dict"
+    }
+  },
+  {
+    "name": "delete_or_cancel_grade",
+    "description": "Remove, archive, or cancel a grade",
+    "parameters": {
+      "grade_id": "str",
+      "reason": "str"
+    }
+  },
+  {
+    "name": "search_certificates",
+    "description": "Search or filter certificates in the Education system",
+    "parameters": {
+      "query": "str",
+      "filters": "dict",
+      "limit": "int"
+    }
+  },
+  {
+    "name": "get_certificate_details",
+    "description": "Get comprehensive details for a specific certificate",
+    "parameters": {
+      "certificate_id": "str"
+    }
+  },
+  {
+    "name": "create_certificate",
+    "description": "Create a new certificate record",
+    "parameters": {
+      "data": "dict"
+    }
+  },
+  {
+    "name": "update_certificate",
+    "description": "Update an existing certificate",
+    "parameters": {
+      "certificate_id": "str",
+      "updates": "dict"
+    }
+  },
+  {
+    "name": "delete_or_cancel_certificate",
+    "description": "Remove, archive, or cancel a certificate",
+    "parameters": {
+      "certificate_id": "str",
+      "reason": "str"
+    }
+  },
+  {
+    "name": "search_social_posts",
+    "description": "Search or filter social_posts in the Social_Media system",
+    "parameters": {
+      "query": "str",
+      "filters": "dict",
+      "limit": "int"
+    }
+  },
+  {
+    "name": "get_social_post_details",
+    "description": "Get comprehensive details for a specific social_post",
+    "parameters": {
+      "social_post_id": "str"
+    }
+  },
+  {
+    "name": "create_social_post",
+    "description": "Create a new social_post record",
+    "parameters": {
+      "data": "dict"
+    }
+  },
+  {
+    "name": "update_social_post",
+    "description": "Update an existing social_post",
+    "parameters": {
+      "social_post_id": "str",
+      "updates": "dict"
+    }
+  },
+  {
+    "name": "delete_or_cancel_social_post",
+    "description": "Remove, archive, or cancel a social_post",
+    "parameters": {
+      "social_post_id": "str",
+      "reason": "str"
+    }
+  },
+  {
+    "name": "search_comments",
+    "description": "Search or filter comments in the Social_Media system",
+    "parameters": {
+      "query": "str",
+      "filters": "dict",
+      "limit": "int"
+    }
+  },
+  {
+    "name": "get_comment_details",
+    "description": "Get comprehensive details for a specific comment",
+    "parameters": {
+      "comment_id": "str"
+    }
+  },
+  {
+    "name": "create_comment",
+    "description": "Create a new comment record",
+    "parameters": {
+      "data": "dict"
+    }
+  },
+  {
+    "name": "update_comment",
+    "description": "Update an existing comment",
+    "parameters": {
+      "comment_id": "str",
+      "updates": "dict"
+    }
+  },
+  {
+    "name": "delete_or_cancel_comment",
+    "description": "Remove, archive, or cancel a comment",
+    "parameters": {
+      "comment_id": "str",
+      "reason": "str"
+    }
+  },
+  {
+    "name": "search_user_profiles",
+    "description": "Search or filter user_profiles in the Social_Media system",
+    "parameters": {
+      "query": "str",
+      "filters": "dict",
+      "limit": "int"
+    }
+  },
+  {
+    "name": "get_user_profile_details",
+    "description": "Get comprehensive details for a specific user_profile",
+    "parameters": {
+      "user_profile_id": "str"
+    }
+  },
+  {
+    "name": "create_user_profile",
+    "description": "Create a new user_profile record",
+    "parameters": {
+      "data": "dict"
+    }
+  },
+  {
+    "name": "update_user_profile",
+    "description": "Update an existing user_profile",
+    "parameters": {
+      "user_profile_id": "str",
+      "updates": "dict"
+    }
+  },
+  {
+    "name": "delete_or_cancel_user_profile",
+    "description": "Remove, archive, or cancel a user_profile",
+    "parameters": {
+      "user_profile_id": "str",
+      "reason": "str"
+    }
+  },
+  {
+    "name": "search_followers",
+    "description": "Search or filter followers in the Social_Media system",
+    "parameters": {
+      "query": "str",
+      "filters": "dict",
+      "limit": "int"
+    }
+  },
+  {
+    "name": "get_follower_details",
+    "description": "Get comprehensive details for a specific follower",
+    "parameters": {
+      "follower_id": "str"
+    }
+  },
+  {
+    "name": "create_follower",
+    "description": "Create a new follower record",
+    "parameters": {
+      "data": "dict"
+    }
+  },
+  {
+    "name": "update_follower",
+    "description": "Update an existing follower",
+    "parameters": {
+      "follower_id": "str",
+      "updates": "dict"
+    }
+  },
+  {
+    "name": "delete_or_cancel_follower",
+    "description": "Remove, archive, or cancel a follower",
+    "parameters": {
+      "follower_id": "str",
+      "reason": "str"
+    }
+  },
+  {
+    "name": "search_ad_campaigns",
+    "description": "Search or filter ad_campaigns in the Social_Media system",
+    "parameters": {
+      "query": "str",
+      "filters": "dict",
+      "limit": "int"
+    }
+  },
+  {
+    "name": "get_ad_campaign_details",
+    "description": "Get comprehensive details for a specific ad_campaign",
+    "parameters": {
+      "ad_campaign_id": "str"
+    }
+  },
+  {
+    "name": "create_ad_campaign",
+    "description": "Create a new ad_campaign record",
+    "parameters": {
+      "data": "dict"
+    }
+  },
+  {
+    "name": "update_ad_campaign",
+    "description": "Update an existing ad_campaign",
+    "parameters": {
+      "ad_campaign_id": "str",
+      "updates": "dict"
+    }
+  },
+  {
+    "name": "delete_or_cancel_ad_campaign",
+    "description": "Remove, archive, or cancel a ad_campaign",
+    "parameters": {
+      "ad_campaign_id": "str",
+      "reason": "str"
+    }
+  },
+  {
+    "name": "search_vulnerabilitys",
+    "description": "Search or filter vulnerabilitys in the Cybersecurity system",
+    "parameters": {
+      "query": "str",
+      "filters": "dict",
+      "limit": "int"
+    }
+  },
+  {
+    "name": "get_vulnerability_details",
+    "description": "Get comprehensive details for a specific vulnerability",
+    "parameters": {
+      "vulnerability_id": "str"
+    }
+  },
+  {
+    "name": "create_vulnerability",
+    "description": "Create a new vulnerability record",
+    "parameters": {
+      "data": "dict"
+    }
+  },
+  {
+    "name": "update_vulnerability",
+    "description": "Update an existing vulnerability",
+    "parameters": {
+      "vulnerability_id": "str",
+      "updates": "dict"
+    }
+  },
+  {
+    "name": "delete_or_cancel_vulnerability",
+    "description": "Remove, archive, or cancel a vulnerability",
+    "parameters": {
+      "vulnerability_id": "str",
+      "reason": "str"
+    }
+  },
+  {
+    "name": "search_firewall_rules",
+    "description": "Search or filter firewall_rules in the Cybersecurity system",
+    "parameters": {
+      "query": "str",
+      "filters": "dict",
+      "limit": "int"
+    }
+  },
+  {
+    "name": "get_firewall_rule_details",
+    "description": "Get comprehensive details for a specific firewall_rule",
+    "parameters": {
+      "firewall_rule_id": "str"
+    }
+  },
+  {
+    "name": "create_firewall_rule",
+    "description": "Create a new firewall_rule record",
+    "parameters": {
+      "data": "dict"
+    }
+  },
+  {
+    "name": "update_firewall_rule",
+    "description": "Update an existing firewall_rule",
+    "parameters": {
+      "firewall_rule_id": "str",
+      "updates": "dict"
+    }
+  },
+  {
+    "name": "delete_or_cancel_firewall_rule",
+    "description": "Remove, archive, or cancel a firewall_rule",
+    "parameters": {
+      "firewall_rule_id": "str",
+      "reason": "str"
+    }
+  },
+  {
+    "name": "search_security_incidents",
+    "description": "Search or filter security_incidents in the Cybersecurity system",
+    "parameters": {
+      "query": "str",
+      "filters": "dict",
+      "limit": "int"
+    }
+  },
+  {
+    "name": "get_security_incident_details",
+    "description": "Get comprehensive details for a specific security_incident",
+    "parameters": {
+      "security_incident_id": "str"
+    }
+  },
+  {
+    "name": "create_security_incident",
+    "description": "Create a new security_incident record",
+    "parameters": {
+      "data": "dict"
+    }
+  },
+  {
+    "name": "update_security_incident",
+    "description": "Update an existing security_incident",
+    "parameters": {
+      "security_incident_id": "str",
+      "updates": "dict"
+    }
+  },
+  {
+    "name": "delete_or_cancel_security_incident",
+    "description": "Remove, archive, or cancel a security_incident",
+    "parameters": {
+      "security_incident_id": "str",
+      "reason": "str"
+    }
+  },
+  {
+    "name": "search_audit_logs",
+    "description": "Search or filter audit_logs in the Cybersecurity system",
+    "parameters": {
+      "query": "str",
+      "filters": "dict",
+      "limit": "int"
+    }
+  },
+  {
+    "name": "get_audit_log_details",
+    "description": "Get comprehensive details for a specific audit_log",
+    "parameters": {
+      "audit_log_id": "str"
+    }
+  },
+  {
+    "name": "create_audit_log",
+    "description": "Create a new audit_log record",
+    "parameters": {
+      "data": "dict"
+    }
+  },
+  {
+    "name": "update_audit_log",
+    "description": "Update an existing audit_log",
+    "parameters": {
+      "audit_log_id": "str",
+      "updates": "dict"
+    }
+  },
+  {
+    "name": "delete_or_cancel_audit_log",
+    "description": "Remove, archive, or cancel a audit_log",
+    "parameters": {
+      "audit_log_id": "str",
+      "reason": "str"
+    }
+  },
+  {
+    "name": "search_threat_intels",
+    "description": "Search or filter threat_intels in the Cybersecurity system",
+    "parameters": {
+      "query": "str",
+      "filters": "dict",
+      "limit": "int"
+    }
+  },
+  {
+    "name": "get_threat_intel_details",
+    "description": "Get comprehensive details for a specific threat_intel",
+    "parameters": {
+      "threat_intel_id": "str"
+    }
+  },
+  {
+    "name": "create_threat_intel",
+    "description": "Create a new threat_intel record",
+    "parameters": {
+      "data": "dict"
+    }
+  },
+  {
+    "name": "update_threat_intel",
+    "description": "Update an existing threat_intel",
+    "parameters": {
+      "threat_intel_id": "str",
+      "updates": "dict"
+    }
+  },
+  {
+    "name": "delete_or_cancel_threat_intel",
+    "description": "Remove, archive, or cancel a threat_intel",
+    "parameters": {
+      "threat_intel_id": "str",
+      "reason": "str"
+    }
+  },
+  {
+    "name": "search_legal_contracts",
+    "description": "Search or filter legal_contracts in the Legal system",
+    "parameters": {
+      "query": "str",
+      "filters": "dict",
+      "limit": "int"
+    }
+  },
+  {
+    "name": "get_legal_contract_details",
+    "description": "Get comprehensive details for a specific legal_contract",
+    "parameters": {
+      "legal_contract_id": "str"
+    }
+  },
+  {
+    "name": "create_legal_contract",
+    "description": "Create a new legal_contract record",
+    "parameters": {
+      "data": "dict"
+    }
+  },
+  {
+    "name": "update_legal_contract",
+    "description": "Update an existing legal_contract",
+    "parameters": {
+      "legal_contract_id": "str",
+      "updates": "dict"
+    }
+  },
+  {
+    "name": "delete_or_cancel_legal_contract",
+    "description": "Remove, archive, or cancel a legal_contract",
+    "parameters": {
+      "legal_contract_id": "str",
+      "reason": "str"
+    }
+  },
+  {
+    "name": "search_court_cases",
+    "description": "Search or filter court_cases in the Legal system",
+    "parameters": {
+      "query": "str",
+      "filters": "dict",
+      "limit": "int"
+    }
+  },
+  {
+    "name": "get_court_case_details",
+    "description": "Get comprehensive details for a specific court_case",
+    "parameters": {
+      "court_case_id": "str"
+    }
+  },
+  {
+    "name": "create_court_case",
+    "description": "Create a new court_case record",
+    "parameters": {
+      "data": "dict"
+    }
+  },
+  {
+    "name": "update_court_case",
+    "description": "Update an existing court_case",
+    "parameters": {
+      "court_case_id": "str",
+      "updates": "dict"
+    }
+  },
+  {
+    "name": "delete_or_cancel_court_case",
+    "description": "Remove, archive, or cancel a court_case",
+    "parameters": {
+      "court_case_id": "str",
+      "reason": "str"
+    }
+  },
+  {
+    "name": "search_hearings",
+    "description": "Search or filter hearings in the Legal system",
+    "parameters": {
+      "query": "str",
+      "filters": "dict",
+      "limit": "int"
+    }
+  },
+  {
+    "name": "get_hearing_details",
+    "description": "Get comprehensive details for a specific hearing",
+    "parameters": {
+      "hearing_id": "str"
+    }
+  },
+  {
+    "name": "create_hearing",
+    "description": "Create a new hearing record",
+    "parameters": {
+      "data": "dict"
+    }
+  },
+  {
+    "name": "update_hearing",
+    "description": "Update an existing hearing",
+    "parameters": {
+      "hearing_id": "str",
+      "updates": "dict"
+    }
+  },
+  {
+    "name": "delete_or_cancel_hearing",
+    "description": "Remove, archive, or cancel a hearing",
+    "parameters": {
+      "hearing_id": "str",
+      "reason": "str"
+    }
+  },
+  {
+    "name": "search_trademarks",
+    "description": "Search or filter trademarks in the Legal system",
+    "parameters": {
+      "query": "str",
+      "filters": "dict",
+      "limit": "int"
+    }
+  },
+  {
+    "name": "get_trademark_details",
+    "description": "Get comprehensive details for a specific trademark",
+    "parameters": {
+      "trademark_id": "str"
+    }
+  },
+  {
+    "name": "create_trademark",
+    "description": "Create a new trademark record",
+    "parameters": {
+      "data": "dict"
+    }
+  },
+  {
+    "name": "update_trademark",
+    "description": "Update an existing trademark",
+    "parameters": {
+      "trademark_id": "str",
+      "updates": "dict"
+    }
+  },
+  {
+    "name": "delete_or_cancel_trademark",
+    "description": "Remove, archive, or cancel a trademark",
+    "parameters": {
+      "trademark_id": "str",
+      "reason": "str"
+    }
+  },
+  {
+    "name": "search_depositions",
+    "description": "Search or filter depositions in the Legal system",
+    "parameters": {
+      "query": "str",
+      "filters": "dict",
+      "limit": "int"
+    }
+  },
+  {
+    "name": "get_deposition_details",
+    "description": "Get comprehensive details for a specific deposition",
+    "parameters": {
+      "deposition_id": "str"
+    }
+  },
+  {
+    "name": "create_deposition",
+    "description": "Create a new deposition record",
+    "parameters": {
+      "data": "dict"
+    }
+  },
+  {
+    "name": "update_deposition",
+    "description": "Update an existing deposition",
+    "parameters": {
+      "deposition_id": "str",
+      "updates": "dict"
+    }
+  },
+  {
+    "name": "delete_or_cancel_deposition",
+    "description": "Remove, archive, or cancel a deposition",
+    "parameters": {
+      "deposition_id": "str",
+      "reason": "str"
+    }
+  },
+  {
+    "name": "search_player_profiles",
+    "description": "Search or filter player_profiles in the Gaming system",
+    "parameters": {
+      "query": "str",
+      "filters": "dict",
+      "limit": "int"
+    }
+  },
+  {
+    "name": "get_player_profile_details",
+    "description": "Get comprehensive details for a specific player_profile",
+    "parameters": {
+      "player_profile_id": "str"
+    }
+  },
+  {
+    "name": "create_player_profile",
+    "description": "Create a new player_profile record",
+    "parameters": {
+      "data": "dict"
+    }
+  },
+  {
+    "name": "update_player_profile",
+    "description": "Update an existing player_profile",
+    "parameters": {
+      "player_profile_id": "str",
+      "updates": "dict"
+    }
+  },
+  {
+    "name": "delete_or_cancel_player_profile",
+    "description": "Remove, archive, or cancel a player_profile",
+    "parameters": {
+      "player_profile_id": "str",
+      "reason": "str"
+    }
+  },
+  {
+    "name": "search_match_historys",
+    "description": "Search or filter match_historys in the Gaming system",
+    "parameters": {
+      "query": "str",
+      "filters": "dict",
+      "limit": "int"
+    }
+  },
+  {
+    "name": "get_match_history_details",
+    "description": "Get comprehensive details for a specific match_history",
+    "parameters": {
+      "match_history_id": "str"
+    }
+  },
+  {
+    "name": "create_match_history",
+    "description": "Create a new match_history record",
+    "parameters": {
+      "data": "dict"
+    }
+  },
+  {
+    "name": "update_match_history",
+    "description": "Update an existing match_history",
+    "parameters": {
+      "match_history_id": "str",
+      "updates": "dict"
+    }
+  },
+  {
+    "name": "delete_or_cancel_match_history",
+    "description": "Remove, archive, or cancel a match_history",
+    "parameters": {
+      "match_history_id": "str",
+      "reason": "str"
+    }
+  },
+  {
+    "name": "search_leaderboards",
+    "description": "Search or filter leaderboards in the Gaming system",
+    "parameters": {
+      "query": "str",
+      "filters": "dict",
+      "limit": "int"
+    }
+  },
+  {
+    "name": "get_leaderboard_details",
+    "description": "Get comprehensive details for a specific leaderboard",
+    "parameters": {
+      "leaderboard_id": "str"
+    }
+  },
+  {
+    "name": "create_leaderboard",
+    "description": "Create a new leaderboard record",
+    "parameters": {
+      "data": "dict"
+    }
+  },
+  {
+    "name": "update_leaderboard",
+    "description": "Update an existing leaderboard",
+    "parameters": {
+      "leaderboard_id": "str",
+      "updates": "dict"
+    }
+  },
+  {
+    "name": "delete_or_cancel_leaderboard",
+    "description": "Remove, archive, or cancel a leaderboard",
+    "parameters": {
+      "leaderboard_id": "str",
+      "reason": "str"
+    }
+  },
+  {
+    "name": "search_achievements",
+    "description": "Search or filter achievements in the Gaming system",
+    "parameters": {
+      "query": "str",
+      "filters": "dict",
+      "limit": "int"
+    }
+  },
+  {
+    "name": "get_achievement_details",
+    "description": "Get comprehensive details for a specific achievement",
+    "parameters": {
+      "achievement_id": "str"
+    }
+  },
+  {
+    "name": "create_achievement",
+    "description": "Create a new achievement record",
+    "parameters": {
+      "data": "dict"
+    }
+  },
+  {
+    "name": "update_achievement",
+    "description": "Update an existing achievement",
+    "parameters": {
+      "achievement_id": "str",
+      "updates": "dict"
+    }
+  },
+  {
+    "name": "delete_or_cancel_achievement",
+    "description": "Remove, archive, or cancel a achievement",
+    "parameters": {
+      "achievement_id": "str",
+      "reason": "str"
+    }
+  },
+  {
+    "name": "search_in_game_inventorys",
+    "description": "Search or filter in_game_inventorys in the Gaming system",
+    "parameters": {
+      "query": "str",
+      "filters": "dict",
+      "limit": "int"
+    }
+  },
+  {
+    "name": "get_in_game_inventory_details",
+    "description": "Get comprehensive details for a specific in_game_inventory",
+    "parameters": {
+      "in_game_inventory_id": "str"
+    }
+  },
+  {
+    "name": "create_in_game_inventory",
+    "description": "Create a new in_game_inventory record",
+    "parameters": {
+      "data": "dict"
+    }
+  },
+  {
+    "name": "update_in_game_inventory",
+    "description": "Update an existing in_game_inventory",
+    "parameters": {
+      "in_game_inventory_id": "str",
+      "updates": "dict"
+    }
+  },
+  {
+    "name": "delete_or_cancel_in_game_inventory",
+    "description": "Remove, archive, or cancel a in_game_inventory",
+    "parameters": {
+      "in_game_inventory_id": "str",
+      "reason": "str"
+    }
+  }
+]

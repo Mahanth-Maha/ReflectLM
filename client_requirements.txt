@@ -1,0 +1,26 @@
+# vllm==0.8.0
+
+transformers
+accelerate 
+bitsandbytes
+openai 
+pydantic 
+python-dotenv
+numpy 
+pandas
+ipywidgets
+
+# tools requirements
+openmeteo-requests 
+requests-cache 
+retry-requests 
+
+# front end
+fastapi
+uvicorn 
+sse-starlette
+
+langchain
+langchain-openai
+pydantic
+

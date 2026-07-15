@@ -1,6 +1,6 @@
 # ReflectLM: Building a Small LLM into a Thinking, Tool-Calling, Multi-Agent Research Assistant
 
-A lightweight, fully open-source based AI research assistant built on **Qwen 2.5 1.5B**, fine-tuned with **APIGen (50%)**, **OpenThoughts/OpenMathReasoning TIR (30%)**, and **OpenHermes 2.5 (20%)**. The system combines structured reasoning, reliable tool calling, multi-agent orchestration, Retrieval-Augmented Generation (RAG), and open academic APIs to deliver accurate, explainable, and citation-backed research assistance with significantly reduced hallucinations.
+A lightweight, fully open-source based AI research assistant built on **Qwen 2.5 1.5B**, fine-tuned with **Synthetic LLM Generated DataSet**, **APIGen**, **OpenThoughts/OpenMathReasoning TIR**, and **OpenHermes 2.5**. The system combines structured reasoning, reliable tool calling, multi-agent orchestration, Retrieval-Augmented Generation (RAG), and open academic APIs to deliver accurate, explainable, and citation-backed research assistance with significantly reduced hallucinations.
 
 
 ## Phase 0: Setup 
@@ -75,6 +75,17 @@ Transform a lightweight open-source LLM into a model capable of:
 * Structured reasoning
 * Reliable tool calling
 * High-quality conversational responses
+
+### Plan - Decisions
+
+| Component                                         | Formula              | Value for 1.5B params |
+| ------------------------------------------------- | -------------------- | --------------------- |
+| Weights (bf16)                                    | P × 2 bytes          | ~3 GB                 |
+| Gradients (bf16)                                  | P × 2 bytes          | ~3 GB                 |
+| Optimizer states (AdamW, fp32 momentum+variance)  | P × 8 bytes          | ~12 GB                |
+| Fixed total                                       | P × 12 bytes         | ~18 GB apxml          |
+| Activations (varies with batch size × seq length) | quadratic in seq len | +4-8 GB typical       |
+
 
 
 ## Phase 2:  Building the Single-Agent Tool-Calling Assistant

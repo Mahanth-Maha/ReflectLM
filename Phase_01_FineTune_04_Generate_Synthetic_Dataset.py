@@ -8,6 +8,7 @@ import os
 import random
 import re
 import time
+import httpx
 
 from openai import AsyncOpenAI
 
@@ -56,43 +57,96 @@ def hash_query(query: str) -> str:
     return hashlib.md5(query.strip().lower().encode()).hexdigest()
 
 
+# async def generate_one(client, model, tools_catalog, sem):
+#     tool_subset = random.sample(tools_catalog, k=min(3, len(tools_catalog)))
+#     async with sem:
+#         try:
+#             resp = await client.chat.completions.create(
+#                 model=model,
+#                 messages=[{"role": "user", "content": GENERATION_PROMPT.format(
+#                     tools_json=json.dumps(tool_subset))}],
+#                 max_tokens=400, temperature=0.9,
+#                 response_format={"type": "json_object"},
+#             )
+#             return json.loads(resp.choices[0].message.content)
+#         except Exception as e:
+#             logger.debug(f"generate_one failed: {e}")
+#             return None
+
 async def generate_one(client, model, tools_catalog, sem):
-    tool_subset = random.sample(tools_catalog, k=min(3, len(tools_catalog)))
+    tool_subset = random.sample(tools_catalog, k=min(random.randint(2,8), len(tools_catalog)))
     async with sem:
         try:
-            resp = await client.chat.completions.create(
-                model=model,
-                messages=[{"role": "user", "content": GENERATION_PROMPT.format(
-                    tools_json=json.dumps(tool_subset))}],
-                max_tokens=400, temperature=0.9,
-                response_format={"type": "json_object"},
+            # Added asyncio.wait_for with a 60-second timeout
+            resp = await asyncio.wait_for(
+                client.chat.completions.create(
+                    model=model,
+                    messages=[{"role": "user", "content": GENERATION_PROMPT.format(
+                        tools_json=json.dumps(tool_subset))}],
+                    max_tokens=750, temperature=0.85,
+                    response_format={"type": "json_object"},
+                ),
+                timeout=90.0 
             )
             return json.loads(resp.choices[0].message.content)
+        except asyncio.TimeoutError:
+            logger.debug("generate_one timed out.")
+            return None
         except Exception as e:
             logger.debug(f"generate_one failed: {e}")
             return None
 
 
+# async def quality_score(client, model, example, sem):
+#     async with sem:
+#         try:
+#             resp = await client.chat.completions.create(
+#                 model=model,
+#                 messages=[{"role": "user", "content": QUALITY_CHECK_PROMPT.format(
+#                     example=json.dumps(example))}],
+#                 max_tokens=5, temperature=0.0,
+#             )
+#             score_text = resp.choices[0].message.content.strip()
+#             match = re.search(r"[1-5]", score_text)
+#             return int(match.group()) if match else 0
+#         except Exception as e:
+#             logger.debug(f"quality_score failed: {e}")
+#             return 0
+
 async def quality_score(client, model, example, sem):
     async with sem:
         try:
-            resp = await client.chat.completions.create(
-                model=model,
-                messages=[{"role": "user", "content": QUALITY_CHECK_PROMPT.format(
-                    example=json.dumps(example))}],
-                max_tokens=5, temperature=0.0,
+            # Added asyncio.wait_for with a 15-second timeout (since max_tokens=5)
+            resp = await asyncio.wait_for(
+                client.chat.completions.create(
+                    model=model,
+                    messages=[{"role": "user", "content": QUALITY_CHECK_PROMPT.format(
+                        example=json.dumps(example))}],
+                    max_tokens=5, temperature=0.0,
+                ),
+                timeout=15.0
             )
             score_text = resp.choices[0].message.content.strip()
             match = re.search(r"[1-5]", score_text)
             return int(match.group()) if match else 0
+        except asyncio.TimeoutError:
+            logger.debug("quality_score timed out.")
+            return 0
         except Exception as e:
             logger.debug(f"quality_score failed: {e}")
             return 0
 
 
 def make_client_pool(ports):
-    return [AsyncOpenAI(base_url=f"http://localhost:{p}/v1", api_key="none") for p in ports]
-
+    # Set a strict 60-second timeout for all network operations
+    return [
+        AsyncOpenAI(
+            base_url=f"http://localhost:{p}/v1", 
+            api_key="none",
+            timeout=httpx.Timeout(60.0)
+        ) 
+        for p in ports
+    ]
 
 def checkpoint_save(accepted, out_path):
     tmp_path = out_path + ".tmp"

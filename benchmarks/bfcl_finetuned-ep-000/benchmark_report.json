@@ -1,0 +1,65 @@
+{
+  "model_name": "qwen2.5-1.5b-finetuned-ep-000",
+  "port": 8000,
+  "categories": [
+    {
+      "category": "BFCL_v3_live_simple",
+      "n_questions": 258,
+      "accuracy": 0.0,
+      "json_parse_success_rate": 1.0,
+      "error_rate": 0.0,
+      "error_samples": [],
+      "latency_mean_s": 0.7362215902616609,
+      "latency_p50_s": 0.47287306748330593,
+      "latency_p95_s": 2.2282463237643237,
+      "latency_p99_s": 3.167614773479295,
+      "total_completion_tokens": 24045,
+      "approx_tokens_per_sec": 126.58916235461285
+    },
+    {
+      "category": "BFCL_v3_live_multiple",
+      "n_questions": 1053,
+      "accuracy": 0.0,
+      "json_parse_success_rate": 1.0,
+      "error_rate": 0.0,
+      "error_samples": [],
+      "latency_mean_s": 0.8063317826283072,
+      "latency_p50_s": 0.6161555307917297,
+      "latency_p95_s": 2.0708462708629667,
+      "latency_p99_s": 3.0199245837144577,
+      "total_completion_tokens": 99286,
+      "approx_tokens_per_sec": 116.93536207641918
+    },
+    {
+      "category": "BFCL_v3_live_parallel",
+      "n_questions": 16,
+      "accuracy": 0.0,
+      "json_parse_success_rate": 1.0,
+      "error_rate": 0.0,
+      "error_samples": [],
+      "latency_mean_s": 1.2088956439110916,
+      "latency_p50_s": 1.221585770137608,
+      "latency_p95_s": 2.0479303719475865,
+      "latency_p99_s": 2.368983327783644,
+      "total_completion_tokens": 2458,
+      "approx_tokens_per_sec": 127.07879358633735
+    },
+    {
+      "category": "BFCL_v3_live_parallel_multiple",
+      "n_questions": 24,
+      "accuracy": 0.0,
+      "json_parse_success_rate": 1.0,
+      "error_rate": 0.0,
+      "error_samples": [],
+      "latency_mean_s": 1.1737373312353157,
+      "latency_p50_s": 1.0564959866460413,
+      "latency_p95_s": 2.5527997977565966,
+      "latency_p99_s": 3.718202311783097,
+      "total_completion_tokens": 3270,
+      "approx_tokens_per_sec": 116.08219008984051
+    }
+  ],
+  "overall_accuracy": 0.0,
+  "overall_parse_rate": 1.0,
+  "overall_error_rate": 0.0
+}

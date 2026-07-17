@@ -227,7 +227,7 @@ CUDA_VISIBLE_DEVICES=1 nohup python Phase_01_FineTune_06_Finetune.py \
     --train_path data/final/train.jsonl \
     --val_path data/final/val.jsonl \
     --model_name Qwen/Qwen2.5-1.5B-Instruct \
-    --output_dir checkpoint/qwen2.5_1.5b-finetuned-ep-001 \
+    --output_dir checkpoint/finetune_3_epochs \
     --max_length 2048 \
     --per_device_train_batch_size 8 \
     --gradient_accumulation_steps 4 \
@@ -242,4 +242,43 @@ CUDA_VISIBLE_DEVICES=1 nohup python Phase_01_FineTune_06_Finetune.py \
 # Monitor with:
 tail -f logs/gen/01_06_Finetune_01.log 
 
-tensorboard --logdir checkpoint/qwen2.5_1.5b-finetuned-ep-001/tb_logs 
+tensorboard --logdir checkpoint/finetune_3_epochs/tb_logs 
+
+nohup bash ./scripts/copy_checkpoint.sh > ./logs/scripts/copy_ep_2_01-06-ft.log 2>&1 &
+# python Phase_01_FineTune_07_BFCL_BenchMark_01_Download.py --out_dir data/bench/bfcl 
+
+
+python -m scripts.get_serve_cmd --checkpoint finetuned --ep 0
+nohup python Phase_01_FineTune_07_BFCL_BenchMark_02_Run.py \
+    --port 8000 --model_name qwen2.5-1.5b-finetuned-ep-000 \
+    --bfcl_dir data/bench/bfcl \
+    --out_dir benchmarks/bfcl_finetuned-ep-000 \
+    --concurrency 8 --max_tokens 512 \
+    > logs/scripts/01_07_BenchMark_ep_00.log 2>&1 &
+
+tail -f logs/scripts/01_07_BenchMark_ep_00.log
+
+python -m scripts.get_serve_cmd --checkpoint finetuned --ep 1
+nohup python Phase_01_FineTune_07_BFCL_BenchMark_02_Run.py \
+    --port 8000 --model_name qwen2.5-1.5b-finetuned-ep-001 \
+    --bfcl_dir data/bench/bfcl \
+    --out_dir benchmarks/bfcl_finetuned-ep-001 \
+    --concurrency 8 --max_tokens 512 \
+    > logs/scripts/01_07_BenchMark_ep_01.log 2>&1 &
+
+tail -f logs/scripts/01_07_BenchMark_ep_01.log
+
+
+python -m scripts.get_serve_cmd --checkpoint finetuned --ep 2
+
+nohup python Phase_01_FineTune_07_BFCL_BenchMark_02_Run.py \
+    --port 8000 --model_name qwen2.5-1.5b-finetuned-ep-002 \
+    --bfcl_dir data/bench/bfcl \
+    --out_dir benchmarks/bfcl_finetuned-ep-002 \
+    --concurrency 8 --max_tokens 512 \
+    > logs/scripts/01_07_BenchMark_ep_02.log 2>&1 &
+
+tail -f logs/scripts/01_07_BenchMark_ep_02.log
+
+
+

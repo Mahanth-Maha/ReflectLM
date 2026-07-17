@@ -110,6 +110,6 @@ if __name__ == "__main__":
     
     
 """
-python get_serve_cmd.py --checkpoint base --gpu 1
-python get_serve_cmd.py --checkpoint finetuned --ep 3
+python -m scripts.get_serve_cmd.py --checkpoint base --gpu 1
+python -m scripts.get_serve_cmd.py --checkpoint finetuned --ep 3
 """

@@ -51,7 +51,7 @@ def main():
     ap.add_argument("--train_path", default="data/final/train.jsonl")
     ap.add_argument("--val_path", default="data/final/val.jsonl")
     ap.add_argument("--model_name", default="Qwen/Qwen2.5-1.5B-Instruct")
-    ap.add_argument("--output_dir", default="checkpoint/qwen2.5_1.5b-finetuned-ep-404")
+    ap.add_argument("--output_dir", default="checkpoint/finetune_03_epochs")
     ap.add_argument("--max_length", type=int, default=2048)
     ap.add_argument("--per_device_train_batch_size", type=int, default=8)
     ap.add_argument("--per_device_eval_batch_size", type=int, default=8)
@@ -158,7 +158,7 @@ CUDA_VISIBLE_DEVICES=1 nohup python Phase_01_FineTune_06_Finetune.py \
     --train_path data/final/train.jsonl \
     --val_path data/final/val.jsonl \
     --model_name Qwen/Qwen2.5-1.5B-Instruct \
-    --output_dir checkpoint/qwen2.5_1.5b-finetuned-ep-001 \
+    --output_dir checkpoint/finetune_03_epochs \
     --max_length 2048 \
     --per_device_train_batch_size 8 \
     --gradient_accumulation_steps 4 \
@@ -169,5 +169,5 @@ CUDA_VISIBLE_DEVICES=1 nohup python Phase_01_FineTune_06_Finetune.py \
     > logs/gen/01_06_Finetune_01.log 2>&1 &
 
 Monitor with:
-    tensorboard --logdir checkpoint/qwen2.5_1.5b-finetuned-ep-001/tb_logs
+    tensorboard --logdir checkpoint/finetune_03_epochs/tb_logs
 """

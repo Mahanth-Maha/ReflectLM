@@ -41,8 +41,10 @@ def get_checkpoint_finetuned(ep :int | None = None, verbose = False):
     all_eps = [int(chs.split('-')[-1]) for chs in ft_cp_epochs]
     if verbose:
         print(f'All epoch numbers: {sorted(all_eps)}')
-    if ep:
+    if ep is not None:
         if ep in all_eps:
+            if verbose:
+                print(f'EP {ep} in {sorted(all_eps)}')
             return f"{CHECKPOINT_DIR}/{CHECKPOINT_FINETUNED_DIR}{ep:03d}", f"{CHECKPOINT_FINETUNED_DIR}{ep:03d}"
         else:
             raise Exception(f"Can't find the checkpoint {CHECKPOINT_DIR}/{CHECKPOINT_FINETUNED_DIR}{ep:03d},{CHECKPOINT_FINETUNED_DIR}{ep:03d}")

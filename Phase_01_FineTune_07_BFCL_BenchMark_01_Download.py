@@ -14,12 +14,17 @@ REPO_ID = "gorilla-llm/Berkeley-Function-Calling-Leaderboard"
 # (so no sandboxed code execution needed), and have "possible_answer" ground
 # truth files for AST/argument-match scoring.
 PREFERRED_CATEGORIES = [
+    "BFCL_v3_simple",
+    "BFCL_v3_multiple",
+    "BFCL_v3_parallel",
+    "BFCL_v3_parallel_multiple",
+    "BFCL_v3_irrelevance",
     "BFCL_v3_live_simple",
     "BFCL_v3_live_multiple",
     "BFCL_v3_live_parallel",
     "BFCL_v3_live_parallel_multiple",
-    "BFCL_v3_live_irrelevance",   # tests false-positive tool calls (should call NO tool)
-    "BFCL_v3_irrelevance",
+    "BFCL_v3_live_irrelevance",
+    "BFCL_v3_live_relevance",
 ]
 
 

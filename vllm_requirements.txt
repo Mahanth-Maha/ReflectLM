@@ -1,5 +1,9 @@
-vllm==0.8.5
-transformers
+vllm>=0.10
+transformers>=4.45
 datasets
-tlr
+trl
+accelerate
+pandas
+openai
+huggingface_hub
 tensorboard

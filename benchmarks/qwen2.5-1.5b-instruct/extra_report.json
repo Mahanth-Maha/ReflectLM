@@ -1,0 +1,35 @@
+{
+  "tag": "qwen2.5-1.5b-instruct",
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "prompt_style": "native",
+  "scorer": "exact call match (name + normalized argument values; extra args allowed only at their default). NexusRaven: standardized_queries. API-Bank: level-1 test set, AST approximation of the execution metric; API-Bank also accepts the dataset's own `API-Request: [Func(k=v)]` format when no <tool_call> is present.",
+  "sampling": {
+    "temperature": 0.0,
+    "max_tokens": 512,
+    "seed": 0
+  },
+  "limit": null,
+  "suites": {
+    "nexusraven": {
+      "n": 318,
+      "accuracy": 0.5031446540880503,
+      "function_name_accuracy": 0.8427672955974843,
+      "reasons": {
+        "ok": 160,
+        "missing_arg": 68,
+        "wrong_function": 50,
+        "wrong_value": 31,
+        "extra_arg": 6,
+        "wrong_count": 3
+      },
+      "per_subset": {
+        "cve_cpe": 0.38461538461538464,
+        "emailrep": 0.9473684210526315,
+        "toolalpaca": 0.6862745098039216,
+        "virustotal": 0.39072847682119205
+      }
+    }
+  },
+  "wall_s": 32.776497951002966,
+  "created_utc": "2026-12-11T14:39:30+00:00"
+}

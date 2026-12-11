@@ -1101,3 +1101,10 @@ FodyWeavers.xsd
 
 /data 
 /checkpoint
+
+/logs
+/local
+/models
+*.gguf
+
+.vscode/

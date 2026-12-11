@@ -1,0 +1,83 @@
+{
+  "tag": "qwen2.5-1.5b-instruct",
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "prompt_style": "native",
+  "template_kwargs": {},
+  "backend": "vllm-offline",
+  "scorer": "reflectlm strict AST (utils/bfcl_ast.py), not the official bfcl-eval",
+  "sampling": {
+    "temperature": 0.0,
+    "max_tokens": 512,
+    "seed": 0
+  },
+  "max_model_len": 8192,
+  "limit": null,
+  "summary": {
+    "non_live_ast_macro": 0.839375,
+    "live_ast_micro": null,
+    "live_ast_macro": null,
+    "irrelevance": null,
+    "live_irrelevance": null,
+    "live_relevance": null
+  },
+  "categories": [
+    {
+      "category": "BFCL_v3_simple",
+      "n": 400,
+      "correct": 361,
+      "accuracy": 0.9025,
+      "reasons": {
+        "ok": 361,
+        "wrong_value": 28,
+        "missing_optional": 6,
+        "invalid_json": 2,
+        "no_call": 1,
+        "missing_required": 1,
+        "wrong_function": 1
+      }
+    },
+    {
+      "category": "BFCL_v3_multiple",
+      "n": 200,
+      "correct": 173,
+      "accuracy": 0.865,
+      "reasons": {
+        "ok": 173,
+        "wrong_value": 22,
+        "wrong_count": 3,
+        "missing_required": 1,
+        "missing_optional": 1
+      }
+    },
+    {
+      "category": "BFCL_v3_parallel",
+      "n": 200,
+      "correct": 161,
+      "accuracy": 0.805,
+      "reasons": {
+        "ok": 161,
+        "wrong_count": 23,
+        "wrong_value": 16
+      }
+    },
+    {
+      "category": "BFCL_v3_parallel_multiple",
+      "n": 200,
+      "correct": 157,
+      "accuracy": 0.785,
+      "reasons": {
+        "ok": 157,
+        "wrong_function": 27,
+        "wrong_count": 12,
+        "wrong_value": 3,
+        "invalid_json": 1
+      }
+    }
+  ],
+  "throughput": {
+    "wall_s": 233.24459392300196,
+    "completion_tokens": 68305,
+    "aggregate_tok_per_s": 292.8470874765425
+  },
+  "created_utc": "2026-12-11T14:39:24+00:00"
+}

@@ -1,300 +1,279 @@
-"""Phase_02_Bench_02_Run_Benchmark.py (v2) — Fixes vs v1:
-
-1. Prints error_rate + a sample of raw error messages so silent 100% failures
-   (wrong model name registered in vLLM, wrong port, connection refused) are
-   visible immediately instead of showing as "0.00% accuracy" with no context.
-2. Fixes BFCL ground-truth parsing to match the REAL schema:
-   ground_truth = [{"func_name": {"param": [acceptable_val1, acceptable_val2, ...]}}]
-   i.e. each accepted value is a LIST of acceptable alternatives, not a scalar.
-3. Fixes question parsing: BFCL "question" field is a list of turn-lists:
-   [[{"role": "user", "content": "..."}]] — handled correctly now.
-4. Does a pre-flight connectivity + model-name check before running any
-   category, failing fast with a clear message instead of burning through
-   all 4 categories with silent errors.
-
-Usage:
-    python Phase_02_Bench_02_Run_Benchmark.py \
-        --port 8010 --model_name qwen2.5-1.5b-toolcall-sft \
-        --bfcl_dir data/bench/bfcl --out_dir results/bench_finetuned \
-        --concurrency 8 --max_tokens 512
-"""
 import argparse
-import asyncio
 import json
 import os
-import re
+import sys
 import time
+from datetime import datetime, timezone
 
-import numpy as np
-from openai import AsyncOpenAI
 
-CATEGORIES = ["BFCL_v3_live_simple", "BFCL_v3_live_multiple",
-              "BFCL_v3_live_parallel", "BFCL_v3_live_parallel_multiple"]
+NON_LIVE_AST = ["BFCL_v3_simple", "BFCL_v3_multiple", "BFCL_v3_parallel", "BFCL_v3_parallel_multiple"]
+LIVE_AST = ["BFCL_v3_live_simple", "BFCL_v3_live_multiple", "BFCL_v3_live_parallel", "BFCL_v3_live_parallel_multiple"]
+IRRELEVANCE = ["BFCL_v3_irrelevance", "BFCL_v3_live_irrelevance"]
+RELEVANCE = ["BFCL_v3_live_relevance"]
+ALL_CATEGORIES = NON_LIVE_AST + LIVE_AST + IRRELEVANCE + RELEVANCE
 
-TOOL_CALL_RE = re.compile(r"<tool_call>(.*?)</tool_call>", re.DOTALL)
-
-SYSTEM_TEMPLATE = (
+REFLECT_SYSTEM = (
     "You are a helpful assistant. Use <think></think> to reason privately, "
     "then either call a tool with <tool_call>{{\"name\": ..., \"arguments\": {{...}}}}</tool_call> "
     "or answer directly.\n\nAvailable tools:\n{tools_json}"
 )
+NOTHINK_SYSTEM = (
+    "You are a helpful assistant. Do not explain your reasoning. If a tool is needed, reply only with "
+    "<tool_call>{{\"name\": ..., \"arguments\": {{...}}}}</tool_call> (one block per call). "
+    "If none of the tools fit the request, answer directly without calling a tool.\n\nAvailable tools:\n{tools_json}"
+)
+TYPE_MAP = {"dict": "object", "float": "number", "tuple": "array"}
 
 
-async def preflight_check(client, model_name):
-    """Fail fast and loud if the server/model isn't reachable, instead of
-    burning through 4 categories collecting silent per-request errors."""
-    print(f"Pre-flight check: hitting model '{model_name}' ...")
-    try:
-        resp = await client.chat.completions.create(
-            model=model_name,
-            messages=[{"role": "user", "content": "Say OK."}],
-            max_tokens=5, temperature=0.0,
-        )
-        text = resp.choices[0].message.content
-        print(f"  OK — server responded: {text!r}")
-        return True
-    except Exception as e:
-        print(f"  [FATAL] Pre-flight check failed: {e}")
-        print(f"  Check: (1) is the vLLM server actually running on this port? "
-              f"(2) does --model_name EXACTLY match the model name the server registered "
-              f"(run `curl http://localhost:<port>/v1/models` to check)?")
-        return False
+def read_jsonl(path):
+    with open(path) as f:
+        return [json.loads(line) for line in f if line.strip()]
 
 
-def load_bfcl_category(bfcl_dir, category):
-    data_path = os.path.join(bfcl_dir, f"{category}.json")
-    answer_path = os.path.join(bfcl_dir, "possible_answer", f"{category}.json")
+def load_category(bfcl_dir, cat):
+    data_path = os.path.join(bfcl_dir, f"{cat}.json")
+    if not os.path.exists(data_path):
+        sys.exit(f"missing data file {data_path}; run Phase_01_FineTune_07_BFCL_BenchMark_01_Download.py")
+    rows = read_jsonl(data_path)
+    answers = {}
+    if cat in NON_LIVE_AST + LIVE_AST:
+        ans_path = os.path.join(bfcl_dir, "possible_answer", f"{cat}.json")
+        if not os.path.exists(ans_path):
+            sys.exit(f"missing answer file {ans_path}")
+        ans_rows = read_jsonl(ans_path)
+        if len(ans_rows) != len(rows):
+            sys.exit(f"{cat}: {len(rows)} questions but {len(ans_rows)} answers")
+        for q, a in zip(rows, ans_rows):
+            if q["id"].split("-")[0] != a["id"].split("-")[0]:
+                sys.exit(f"{cat}: question {q['id']} does not line up with answer {a['id']}")
+            answers[q["id"]] = a["ground_truth"]
+    return rows, answers
 
-    questions, answers = {}, {}
-    with open(data_path) as f:
-        for line in f:
-            line = line.strip()
-            if not line:
-                continue
-            row = json.loads(line)
-            questions[row["id"]] = row
 
-    if os.path.exists(answer_path):
-        with open(answer_path) as f:
-            for line in f:
-                line = line.strip()
-                if not line:
+def to_json_schema(node):
+    if isinstance(node, dict):
+        out = {}
+        for k, v in node.items():
+            if k == "type" and isinstance(v, str):
+                if v == "any":
                     continue
-                row = json.loads(line)
-                # real schema: {"id": ..., "ground_truth": [{"func_name": {"param": [v1, v2]}}]}
-                answers[row["id"]] = row.get("ground_truth", row.get("answer"))
-    else:
-        print(f"  [!] No answer file at {answer_path} — accuracy will be 0 for this category "
-              f"(parse-rate and latency stats still valid).")
-
-    return questions, answers
-
-
-def extract_tool_calls(response_text):
-    if response_text is None:
-        return [], False
-    matches = TOOL_CALL_RE.findall(response_text)
-    if not matches:
-        return [], True
-    parsed, all_ok = [], True
-    for m in matches:
-        try:
-            parsed.append(json.loads(m.strip()))
-        except json.JSONDecodeError:
-            all_ok = False
-    return parsed, all_ok
+                out[k] = TYPE_MAP.get(v, v)
+            else:
+                out[k] = to_json_schema(v)
+        return out
+    if isinstance(node, list):
+        return [to_json_schema(x) for x in node]
+    return node
 
 
-def match_tool_call(predicted, ground_truth_entries):
-    """Real BFCL schema: each ground_truth entry is {func_name: {param: [acceptable_values...]}}.
-    predicted is {"name": ..., "arguments": {...}} (our canonical format)."""
-    pred_name = predicted.get("name")
-    pred_args = predicted.get("arguments", {})
-
-    for entry in ground_truth_entries:
-        if not isinstance(entry, dict) or len(entry) != 1:
-            continue
-        gt_name = next(iter(entry.keys()))
-        if pred_name != gt_name:
-            continue
-        gt_params = entry[gt_name]
-        ok = True
-        for param, acceptable_values in gt_params.items():
-            pred_val = pred_args.get(param)
-            acceptable_strs = [str(v) for v in acceptable_values]
-            if str(pred_val) not in acceptable_strs and "" not in acceptable_strs:
-                ok = False
-                break
-            if str(pred_val) not in acceptable_strs and param not in pred_args and "" in acceptable_strs:
-                continue  # optional param correctly omitted
-        if ok:
-            return True
-    return False
+def build_messages(row, style):
+    turns = [t for group in row["question"] for t in group]
+    extra_system = "\n".join(t["content"] for t in turns if t["role"] == "system")
+    convo = [{"role": t["role"], "content": t["content"]} for t in turns if t["role"] != "system"]
+    if style == "native":
+        if extra_system:
+            convo = [{"role": "system", "content": extra_system}] + convo
+        return convo, [{"type": "function", "function": to_json_schema(f)} for f in row["function"]]
+    template = NOTHINK_SYSTEM if style == "nothink" else REFLECT_SYSTEM
+    system = template.format(tools_json=json.dumps(row["function"]))
+    if extra_system:
+        system = extra_system + "\n\n" + system
+    return [{"role": "system", "content": system}] + convo, None
 
 
-def build_user_prompt(row):
-    question_blob = row.get("question", row.get("query", ""))
-    if isinstance(question_blob, list):
-        flat = []
-        for turn_group in question_blob:
-            for turn in turn_group:
-                flat.append(turn.get("content", ""))
-        return "\n".join(flat)
-    return str(question_blob)
+def render_prompts(tokenizer, rows, style, template_kwargs):
+    prompts = []
+    for row in rows:
+        messages, tools = build_messages(row, style)
+        kwargs = dict(tokenize=False, add_generation_prompt=True, **template_kwargs)
+        if tools is not None:
+            kwargs["tools"] = tools
+        prompts.append(tokenizer.apply_chat_template(messages, **kwargs))
+    return prompts
 
 
-async def call_model(client, model_name, system_prompt, user_prompt, max_tokens, sem):
-    async with sem:
-        start = time.perf_counter()
-        try:
-            resp = await client.chat.completions.create(
-                model=model_name,
-                messages=[
-                    {"role": "system", "content": system_prompt},
-                    {"role": "user", "content": user_prompt},
-                ],
-                max_tokens=max_tokens, temperature=0.0,
-            )
-            elapsed = time.perf_counter() - start
-            text = resp.choices[0].message.content
-            completion_tokens = resp.usage.completion_tokens if resp.usage else None
-            return text, elapsed, completion_tokens, None
-        except Exception as e:
-            elapsed = time.perf_counter() - start
-            return None, elapsed, None, str(e)
+def generate_vllm(model, prompts, args):
+    from vllm import LLM, SamplingParams
+
+    import inspect
+
+    kwargs = dict(model=model, dtype="bfloat16", max_model_len=args.max_model_len,
+                  gpu_memory_utilization=args.gpu_mem, seed=args.seed, enable_prefix_caching=True)
+    if "enable_extensible_kv_cache" in inspect.signature(LLM.__init__).parameters:
+        kwargs["enable_extensible_kv_cache"] = False
+    llm = LLM(**kwargs)
+    tok = llm.get_tokenizer()
+    budget = args.max_model_len - args.max_tokens
+    keep = [i for i, p in enumerate(prompts) if len(tok(p, add_special_tokens=False).input_ids) <= budget]
+    sp = SamplingParams(temperature=0.0, max_tokens=args.max_tokens, seed=args.seed)
+    t0 = time.perf_counter()
+    outs = llm.generate([prompts[i] for i in keep], sp)
+    wall = time.perf_counter() - t0
+    results = [None] * len(prompts)
+    for i, o in zip(keep, outs):
+        results[i] = (o.outputs[0].text, len(o.outputs[0].token_ids), o.outputs[0].finish_reason)
+    return results, wall
 
 
-async def run_category(client, model_name, bfcl_dir, category, max_tokens, concurrency):
-    questions, answers = load_bfcl_category(bfcl_dir, category)
-    if not questions:
-        print(f"  [!] No data found for {category}, skipping.")
-        return None
+def generate_endpoint(prompts, args):
+    import concurrent.futures as cf
 
-    sem = asyncio.Semaphore(concurrency)
-    ids = list(questions.keys())
-    tasks = []
-    for qid in ids:
-        row = questions[qid]
-        tools_json = json.dumps(row.get("function", row.get("tools", [])))
-        system_prompt = SYSTEM_TEMPLATE.format(tools_json=tools_json)
-        user_prompt = build_user_prompt(row)
-        tasks.append(call_model(client, model_name, system_prompt, user_prompt, max_tokens, sem))
+    from openai import OpenAI
 
-    results = await asyncio.gather(*tasks)
+    client = OpenAI(base_url=args.endpoint, api_key=args.api_key)
 
-    latencies, correct, parse_ok_count, errors, total_completion_tokens = [], 0, 0, 0, 0
-    error_samples, per_item_records = [], []
+    def one(p):
+        r = client.completions.create(model=args.served_name, prompt=p, max_tokens=args.max_tokens, temperature=0.0, seed=args.seed)
+        return r.choices[0].text, r.usage.completion_tokens if r.usage else 0, r.choices[0].finish_reason
 
-    for qid, (text, elapsed, ctoks, err) in zip(ids, results):
-        latencies.append(elapsed)
-        if err is not None:
-            errors += 1
-            if len(error_samples) < 3:
-                error_samples.append(err)
-            per_item_records.append({"id": qid, "error": err})
-            continue
+    t0 = time.perf_counter()
+    with cf.ThreadPoolExecutor(args.concurrency) as ex:
+        results = list(ex.map(one, prompts))
+    return results, time.perf_counter() - t0
 
-        total_completion_tokens += ctoks or 0
-        parsed_calls, parse_ok = extract_tool_calls(text)
-        if parse_ok:
-            parse_ok_count += 1
 
-        gt = answers.get(qid)
-        is_correct = False
-        if gt and parsed_calls:
-            is_correct = any(match_tool_call(pc, gt) for pc in parsed_calls)
-        if is_correct:
-            correct += 1
+def score(cat, rows, answers, results, loose):
+    from utils.bfcl_ast import check_calls, parse_tool_calls
 
-        per_item_records.append({
-            "id": qid, "latency_s": elapsed, "parse_ok": parse_ok,
-            "correct": is_correct, "n_tool_calls": len(parsed_calls),
-            "response_preview": (text or "")[:150],
-        })
+    records, correct, reasons = [], 0, {}
+    for row, res in zip(rows, results):
+        if res is None:
+            ok, why, text, ntok, finish, calls = False, "prompt_too_long", None, 0, None, []
+        else:
+            text, ntok, finish = res
+            calls, n_blocks, n_bad = parse_tool_calls(text, loose=loose)
+            if cat in IRRELEVANCE:
+                ok, why = (not calls), ("abstained" if not calls else "called_tool")
+            elif cat in RELEVANCE:
+                ok, why = bool(calls), ("called_tool" if calls else "no_call")
+            else:
+                ok, why = check_calls(calls, answers[row["id"]], row["function"])
+                if not ok and why == "no_call" and n_bad:
+                    why = "invalid_json"
+        correct += ok
+        reasons[why] = reasons.get(why, 0) + 1
+        records.append({"id": row["id"], "correct": ok, "reason": why, "calls": calls,
+                        "completion_tokens": ntok, "finish_reason": finish, "output": text})
+    n = len(rows)
+    return {"category": cat, "n": n, "correct": correct, "accuracy": correct / n if n else 0.0,
+            "reasons": dict(sorted(reasons.items(), key=lambda kv: -kv[1]))}, records
 
-    n = len(ids)
-    lat_arr = np.array(latencies)
 
-    summary = {
-        "category": category,
-        "n_questions": n,
-        "accuracy": correct / n if n else 0.0,
-        "json_parse_success_rate": parse_ok_count / n if n else 0.0,
-        "error_rate": errors / n if n else 0.0,
-        "error_samples": error_samples,
-        "latency_mean_s": float(lat_arr.mean()),
-        "latency_p50_s": float(np.percentile(lat_arr, 50)),
-        "latency_p95_s": float(np.percentile(lat_arr, 95)),
-        "latency_p99_s": float(np.percentile(lat_arr, 99)),
-        "total_completion_tokens": total_completion_tokens,
-        "approx_tokens_per_sec": total_completion_tokens / max(sum(latencies), 1e-6),
+def aggregate(cats):
+    by = {c["category"]: c for c in cats}
+
+    def macro(names):
+        xs = [by[c]["accuracy"] for c in names if c in by]
+        return sum(xs) / len(xs) if len(xs) == len(names) else None
+
+    def micro(names):
+        got = [by[c] for c in names if c in by]
+        if len(got) != len(names):
+            return None
+        return sum(c["correct"] for c in got) / sum(c["n"] for c in got)
+
+    return {
+        "non_live_ast_macro": macro(NON_LIVE_AST),
+        "live_ast_micro": micro(LIVE_AST),
+        "live_ast_macro": macro(LIVE_AST),
+        "irrelevance": by.get("BFCL_v3_irrelevance", {}).get("accuracy"),
+        "live_irrelevance": by.get("BFCL_v3_live_irrelevance", {}).get("accuracy"),
+        "live_relevance": by.get("BFCL_v3_live_relevance", {}).get("accuracy"),
     }
-    return summary, per_item_records
-
-
-async def main_async(args):
-    client = AsyncOpenAI(base_url=f"http://localhost:{args.port}/v1", api_key="none")
-
-    ok = await preflight_check(client, args.model_name)
-    if not ok:
-        print("\nAborting benchmark run — fix connectivity/model name and retry.")
-        return
-
-    os.makedirs(args.out_dir, exist_ok=True)
-    all_summaries = []
-
-    for category in args.categories:
-        print(f"\n=== Running category: {category} ===")
-        result = await run_category(
-            client, args.model_name, args.bfcl_dir, category, args.max_tokens, args.concurrency
-        )
-        if result is None:
-            continue
-        summary, per_item = result
-        all_summaries.append(summary)
-
-        print(f"  Accuracy: {summary['accuracy']:.2%} | "
-              f"Parse OK: {summary['json_parse_success_rate']:.2%} | "
-              f"Error rate: {summary['error_rate']:.2%} | "
-              f"Latency p50/p95: {summary['latency_p50_s']:.2f}s / {summary['latency_p95_s']:.2f}s")
-        if summary["error_rate"] > 0:
-            print(f"  Sample errors: {summary['error_samples']}")
-
-        with open(os.path.join(args.out_dir, f"{category}_items.jsonl"), "w") as f:
-            for r in per_item:
-                f.write(json.dumps(r) + "\n")
-
-    overall = {
-        "model_name": args.model_name,
-        "port": args.port,
-        "categories": all_summaries,
-        "overall_accuracy": float(np.mean([s["accuracy"] for s in all_summaries])) if all_summaries else 0.0,
-        "overall_parse_rate": float(np.mean([s["json_parse_success_rate"] for s in all_summaries])) if all_summaries else 0.0,
-        "overall_error_rate": float(np.mean([s["error_rate"] for s in all_summaries])) if all_summaries else 0.0,
-    }
-
-    report_path = os.path.join(args.out_dir, "benchmark_report.json")
-    with open(report_path, "w") as f:
-        json.dump(overall, f, indent=2)
-
-    print(f"\n=== OVERALL ===")
-    print(f"Accuracy: {overall['overall_accuracy']:.2%}  |  "
-          f"Parse rate: {overall['overall_parse_rate']:.2%}  |  "
-          f"Error rate: {overall['overall_error_rate']:.2%}")
-    print(f"Full report -> {report_path}")
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--port", type=int, required=True)
-    ap.add_argument("--model_name", required=True)
-    ap.add_argument("--bfcl_dir", default="data/bench/bfcl")
-    ap.add_argument("--out_dir", default="results/bench")
-    ap.add_argument("--categories", nargs="+", default=CATEGORIES)
+    ap.add_argument("--model", required=True)
+    ap.add_argument("--tag", required=True)
+    ap.add_argument("--prompt-style", choices=["reflect", "native", "nothink"], default="reflect")
+    ap.add_argument("--categories", nargs="+", default=ALL_CATEGORIES)
+    ap.add_argument("--bfcl-dir", default="data/bench/bfcl")
+    ap.add_argument("--out-root", default="benchmarks")
+    ap.add_argument("--limit", type=int, default=None)
+    ap.add_argument("--max-tokens", type=int, default=512)
+    ap.add_argument("--max-model-len", type=int, default=8192)
+    ap.add_argument("--gpu-mem", type=float, default=0.85)
+    ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--template-kwargs", default="{}")
+    ap.add_argument("--tokenizer", default=None)
+    ap.add_argument("--endpoint", default=None)
+    ap.add_argument("--served-name", default=None)
+    ap.add_argument("--api-key", default="local")
     ap.add_argument("--concurrency", type=int, default=8)
-    ap.add_argument("--max_tokens", type=int, default=512)
+    ap.add_argument("--rescore-only", action="store_true")
     args = ap.parse_args()
-    asyncio.run(main_async(args))
+
+    from transformers import AutoTokenizer
+
+    bad = [c for c in args.categories if c not in ALL_CATEGORIES]
+    if bad:
+        sys.exit(f"unknown categories {bad}")
+    loaded = {c: load_category(args.bfcl_dir, c) for c in args.categories}
+    if args.limit:
+        loaded = {c: (rows[: args.limit], ans) for c, (rows, ans) in loaded.items()}
+
+    out_dir = os.path.join(args.out_root, args.tag)
+    tkw = json.loads(args.template_kwargs)
+    spans = {}
+    if args.rescore_only:
+        prev = json.load(open(os.path.join(out_dir, "benchmark_report.json")))
+        wall = prev["throughput"]["wall_s"]
+        results = []
+        for c, (rows, _) in loaded.items():
+            start = len(results)
+            gens = read_jsonl(os.path.join(out_dir, "generations", f"{c}.jsonl"))
+            if [g["id"] for g in gens] != [r["id"] for r in rows]:
+                sys.exit(f"{c}: saved generations do not line up with questions")
+            results.extend((g["output"], g["completion_tokens"], g["finish_reason"]) if g["output"] is not None else None for g in gens)
+            spans[c] = (start, len(results))
+    else:
+        tokenizer = AutoTokenizer.from_pretrained(args.tokenizer or args.model)
+        flat = []
+        for c, (rows, _) in loaded.items():
+            start = len(flat)
+            flat.extend(render_prompts(tokenizer, rows, args.prompt_style, tkw))
+            spans[c] = (start, len(flat))
+        print(f"{len(flat)} prompts over {len(loaded)} categories", flush=True)
+        if args.endpoint:
+            results, wall = generate_endpoint(flat, args)
+        else:
+            results, wall = generate_vllm(args.model, flat, args)
+
+    gen_dir = os.path.join(out_dir, "generations")
+    os.makedirs(gen_dir, exist_ok=True)
+    loose = args.prompt_style == "native"
+    cats = []
+    for c, (rows, answers) in loaded.items():
+        a, b = spans[c]
+        summary, records = score(c, rows, answers, results[a:b], loose)
+        cats.append(summary)
+        with open(os.path.join(gen_dir, f"{c}.jsonl"), "w") as f:
+            for r in records:
+                f.write(json.dumps(r, ensure_ascii=False) + "\n")
+        print(f"{c:<34} {summary['accuracy']:7.2%}  n={summary['n']:<5} {summary['reasons']}", flush=True)
+
+    total_tokens = sum(r[1] for r in results if r)
+    report = {
+        "tag": args.tag,
+        "model": args.model,
+        "prompt_style": args.prompt_style,
+        "template_kwargs": tkw,
+        "backend": "endpoint" if args.endpoint else "vllm-offline",
+        "scorer": "reflectlm strict AST (utils/bfcl_ast.py), not the official bfcl-eval",
+        "sampling": {"temperature": 0.0, "max_tokens": args.max_tokens, "seed": args.seed},
+        "max_model_len": args.max_model_len,
+        "limit": args.limit,
+        "summary": aggregate(cats),
+        "categories": cats,
+        "throughput": {"wall_s": wall, "completion_tokens": total_tokens,
+                       "aggregate_tok_per_s": total_tokens / wall if wall else None},
+        "created_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+    }
+    with open(os.path.join(out_dir, "benchmark_report.json"), "w") as f:
+        json.dump(report, f, indent=2)
+    print(json.dumps(report["summary"], indent=2))
+    print(f"report -> {out_dir}/benchmark_report.json")
 
 
 if __name__ == "__main__":

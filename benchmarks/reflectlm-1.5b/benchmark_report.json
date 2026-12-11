@@ -1,0 +1,78 @@
+{
+  "tag": "reflectlm-1.5b",
+  "model": "myalla/ReflectLM-1.5B",
+  "prompt_style": "native",
+  "template_kwargs": {},
+  "backend": "vllm-offline",
+  "scorer": "reflectlm strict AST (utils/bfcl_ast.py), not the official bfcl-eval",
+  "sampling": {
+    "temperature": 0.0,
+    "max_tokens": 512,
+    "seed": 0
+  },
+  "max_model_len": 8192,
+  "limit": null,
+  "summary": {
+    "non_live_ast_macro": 0.874375,
+    "live_ast_micro": null,
+    "live_ast_macro": null,
+    "irrelevance": null,
+    "live_irrelevance": null,
+    "live_relevance": null
+  },
+  "categories": [
+    {
+      "category": "BFCL_v3_simple",
+      "n": 400,
+      "correct": 375,
+      "accuracy": 0.9375,
+      "reasons": {
+        "ok": 375,
+        "wrong_value": 23,
+        "invalid_json": 1,
+        "wrong_function": 1
+      }
+    },
+    {
+      "category": "BFCL_v3_multiple",
+      "n": 200,
+      "correct": 178,
+      "accuracy": 0.89,
+      "reasons": {
+        "ok": 178,
+        "wrong_value": 18,
+        "wrong_count": 2,
+        "missing_optional": 2
+      }
+    },
+    {
+      "category": "BFCL_v3_parallel",
+      "n": 200,
+      "correct": 171,
+      "accuracy": 0.855,
+      "reasons": {
+        "ok": 171,
+        "wrong_count": 16,
+        "wrong_value": 13
+      }
+    },
+    {
+      "category": "BFCL_v3_parallel_multiple",
+      "n": 200,
+      "correct": 163,
+      "accuracy": 0.815,
+      "reasons": {
+        "ok": 163,
+        "wrong_function": 20,
+        "wrong_count": 13,
+        "wrong_value": 4
+      }
+    }
+  ],
+  "throughput": {
+    "wall_s": 228.44508645099995,
+    "completion_tokens": 66581,
+    "aggregate_tok_per_s": 291.4529746923719
+  },
+  "created_utc": "2026-12-11T14:39:27+00:00"
+}

@@ -1,0 +1,28 @@
+{
+  "scorer": "bfcl_eval.eval_checker.ast_checker (official package), applied to calls parsed by utils/bfcl_ast.py",
+  "summary": {
+    "non_live_ast_macro": 0.8718750000000001
+  },
+  "categories": {
+    "simple": {
+      "n": 400,
+      "correct": 373,
+      "accuracy": 0.9325
+    },
+    "multiple": {
+      "n": 200,
+      "correct": 178,
+      "accuracy": 0.89
+    },
+    "parallel": {
+      "n": 200,
+      "correct": 171,
+      "accuracy": 0.855
+    },
+    "parallel_multiple": {
+      "n": 200,
+      "correct": 162,
+      "accuracy": 0.81
+    }
+  }
+}

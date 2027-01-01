@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 import argparse
 import json
-from Phase_02_Agent_05_ThinkingAgent import ThinkingAgent
+from stage01_ToolCallingAgent__CPT.Phase_02_Agent_05_ThinkingAgent import ThinkingAgent
 
 RESET='\033[0m'; USER='\033[96m'; BOT='\033[92m'; TOOL='\033[93m'; DIM='\033[2m'; TOOLRESP='\033[94m'
 

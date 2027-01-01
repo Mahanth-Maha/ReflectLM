@@ -29,8 +29,15 @@ python scripts/data/build_search_db.py --query "Attention Is All You Need" --lim
 python scripts/data/select_papers.py
 python scripts/data/fetch_and_parse.py --delay 4.0
 python scripts/data/build_splits.py
-# tar --zstd -cf data/papers.tar.zst -C data papers/store.sqlite papers/splits.json papers/split_report.json papers/files
-# hf upload <your-user>/researchreflect-papers data/papers.tar.zst --type dataset --private
+
+# pack -> hf dataset
+mkdir -p data/hf_pack
+tar -czf data/hf_pack/papers.tar.gz -C data papers/store.sqlite papers/splits.json papers/split_report.json papers/files
+tar -czf data/hf_pack/bench.tar.gz -C data bench
+gzip -c data/arxiv_meta/arxiv_search.sqlite > data/hf_pack/arxiv_search.sqlite.gz
+hf repos create myalla/research-reflect --type dataset --private --exist-ok
+hf upload myalla/research-reflect data/hf_pack data --type dataset --private --commit-message "Stage 2.0.5 - initial corpus, bench, and search db"
+rm -rf data/hf_pack
 
 
 
@@ -41,7 +48,11 @@ python scripts/data/build_splits.py
 # hf download Qwen/Qwen3.5-2B
 
 
-# python -m eval.run_all --model stage_01_ToolCallingAgent__SFT__Teacher/checkpoint/release/ReflectLM-1.5B --tag reflectlm-1.5b --adapter hermes_json --mode full --max-model-len 8192 --max-num-seqs 32 --gpu-util 0.90 --enforce-eager
+# python -m eval.run_all --model myalla/ReflectLM-1.5B --tag reflectlm-1.5b --adapter hermes_json --mode full --max-model-len 8192 --max-num-seqs 32 --gpu-util 0.90 --enforce-eager
 python -m eval.run_all --model Qwen/Qwen3.5-2B --tag stock-qwen35-2b --adapter qwen3_xml --mode full --max-model-len 8192 --max-num-seqs 32 --gpu-util 0.90 --enforce-eager --lm-only
+
+# lm-eval template fix re-runs
+python -m eval.run_lm_eval --model Qwen/Qwen3.5-2B --tag stock-qwen35-2b --mode full --lm-only
+python -m eval.run_lm_eval --model myalla/ReflectLM-1.5B --tag reflectlm-1.5b --mode full
 
 

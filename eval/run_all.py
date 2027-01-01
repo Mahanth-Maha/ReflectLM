@@ -124,6 +124,8 @@ def main():
         ]
         if args.quantization:
             cmd.extend(["--quantization", args.quantization])
+        if args.thinking:
+            cmd.append("--thinking")
         if args.lm_only:
             cmd.append("--lm-only")
         if args.limit:

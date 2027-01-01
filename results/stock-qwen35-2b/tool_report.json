@@ -1,0 +1,200 @@
+{
+  "tag": "stock-qwen35-2b",
+  "model": "Qwen/Qwen3.5-2B",
+  "adapter": "qwen3_xml",
+  "thinking": false,
+  "quantization": null,
+  "summary": {
+    "non_live_ast_macro": 0.7181,
+    "live_ast_micro": 0.7039,
+    "irrelevance": 0.8167,
+    "live_irrelevance": 0.6916,
+    "live_relevance": 0.7222,
+    "harness_microtasks": 0.875
+  },
+  "categories": {
+    "BFCL_v3_simple": {
+      "n": 400,
+      "correct": 305,
+      "accuracy": 0.7625,
+      "format_drift": 0,
+      "reasons": {
+        "ok": 305,
+        "no_call": 48,
+        "wrong_args_or_fn": 45,
+        "type_error": 1,
+        "missing_required": 1
+      },
+      "wall_s": 46.07,
+      "completion_tokens": 31945,
+      "tok_per_s": 693.4
+    },
+    "BFCL_v3_multiple": {
+      "n": 200,
+      "correct": 169,
+      "accuracy": 0.845,
+      "format_drift": 0,
+      "reasons": {
+        "no_call": 15,
+        "ok": 169,
+        "wrong_args_or_fn": 16
+      },
+      "wall_s": 29.47,
+      "completion_tokens": 12893,
+      "tok_per_s": 437.5
+    },
+    "BFCL_v3_parallel": {
+      "n": 200,
+      "correct": 108,
+      "accuracy": 0.54,
+      "format_drift": 0,
+      "reasons": {
+        "ok": 108,
+        "no_call": 70,
+        "wrong_args_or_fn": 14,
+        "wrong_count": 8
+      },
+      "wall_s": 73.8,
+      "completion_tokens": 47633,
+      "tok_per_s": 645.4
+    },
+    "BFCL_v3_parallel_multiple": {
+      "n": 200,
+      "correct": 145,
+      "accuracy": 0.725,
+      "format_drift": 0,
+      "reasons": {
+        "no_call": 16,
+        "ok": 145,
+        "wrong_count": 12,
+        "wrong_args_or_fn": 27
+      },
+      "wall_s": 61.02,
+      "completion_tokens": 36659,
+      "tok_per_s": 600.8
+    },
+    "BFCL_v3_live_simple": {
+      "n": 258,
+      "correct": 176,
+      "accuracy": 0.6822,
+      "format_drift": 0,
+      "reasons": {
+        "ok": 176,
+        "wrong_args_or_fn": 62,
+        "no_call": 17,
+        "unknown_parameter": 1,
+        "missing_required": 2
+      },
+      "wall_s": 31.59,
+      "completion_tokens": 16344,
+      "tok_per_s": 517.4
+    },
+    "BFCL_v3_live_multiple": {
+      "n": 1053,
+      "correct": 756,
+      "accuracy": 0.7179,
+      "format_drift": 0,
+      "reasons": {
+        "wrong_args_or_fn": 259,
+        "ok": 756,
+        "no_call": 16,
+        "unknown_parameter": 12,
+        "wrong_count": 8,
+        "type_error": 1,
+        "false_call": 1
+      },
+      "wall_s": 150.08,
+      "completion_tokens": 63524,
+      "tok_per_s": 423.3
+    },
+    "BFCL_v3_live_parallel": {
+      "n": 16,
+      "correct": 10,
+      "accuracy": 0.625,
+      "format_drift": 0,
+      "reasons": {
+        "wrong_args_or_fn": 4,
+        "ok": 10,
+        "no_call": 1,
+        "wrong_count": 1
+      },
+      "wall_s": 13.66,
+      "completion_tokens": 2076,
+      "tok_per_s": 152.0
+    },
+    "BFCL_v3_live_parallel_multiple": {
+      "n": 24,
+      "correct": 9,
+      "accuracy": 0.375,
+      "format_drift": 0,
+      "reasons": {
+        "wrong_args_or_fn": 4,
+        "ok": 9,
+        "no_call": 1,
+        "wrong_count": 10
+      },
+      "wall_s": 11.59,
+      "completion_tokens": 2126,
+      "tok_per_s": 183.5
+    },
+    "BFCL_v3_irrelevance": {
+      "n": 240,
+      "correct": 196,
+      "accuracy": 0.8167,
+      "format_drift": 0,
+      "reasons": {
+        "ok_abstain": 196,
+        "false_call": 44
+      },
+      "wall_s": 68.0,
+      "completion_tokens": 43106,
+      "tok_per_s": 633.9
+    },
+    "BFCL_v3_live_irrelevance": {
+      "n": 882,
+      "correct": 610,
+      "accuracy": 0.6916,
+      "format_drift": 0,
+      "reasons": {
+        "false_call": 246,
+        "ok_abstain": 610,
+        "missing_required": 11,
+        "unknown_function": 2,
+        "type_error": 3,
+        "unknown_parameter": 6,
+        "broken_xml": 3,
+        "json_value_error": 1
+      },
+      "wall_s": 173.05,
+      "completion_tokens": 87988,
+      "tok_per_s": 508.4
+    },
+    "BFCL_v3_live_relevance": {
+      "n": 18,
+      "correct": 13,
+      "accuracy": 0.7222,
+      "format_drift": 0,
+      "reasons": {
+        "ok_called": 13,
+        "missed_call": 5
+      },
+      "wall_s": 4.94,
+      "completion_tokens": 1433,
+      "tok_per_s": 289.9
+    },
+    "harness_microtasks": {
+      "n": 200,
+      "correct": 175,
+      "accuracy": 0.875,
+      "format_drift": 0,
+      "reasons": {
+        "false_call": 25,
+        "ok": 165,
+        "ok_abstain": 10
+      },
+      "wall_s": 28.91,
+      "completion_tokens": 10660,
+      "tok_per_s": 368.8
+    }
+  }
+}

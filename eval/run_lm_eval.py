@@ -9,6 +9,7 @@ from harness.runlog import RunLogger
 
 QUICK_TASKS = ["gsm8k", "ifeval", "arc_challenge"]
 FULL_TASKS = ["gsm8k", "ifeval", "mmlu", "arc_challenge", "hellaswag", "truthfulqa_mc2"]
+GEN_TASKS = {"gsm8k", "ifeval"}
 
 METRIC_PRIORITY = {
     "gsm8k": ["exact_match,flexible-extract", "exact_match,strict-match"],
@@ -18,6 +19,58 @@ METRIC_PRIORITY = {
     "hellaswag": ["acc_norm,none", "acc,none"],
     "truthfulqa_mc2": ["acc,none"],
 }
+
+
+def split_tasks(tasks):
+    gen = [t for t in tasks if t in GEN_TASKS]
+    loglik = [t for t in tasks if t not in GEN_TASKS]
+    return gen, loglik
+
+
+def build_model_args(
+    model_name,
+    dtype="bfloat16",
+    max_model_len=8192,
+    max_num_seqs=32,
+    gpu_util=0.90,
+    enforce_eager=True,
+    language_model_only=False,
+    quantization=None,
+    enable_thinking=None,
+):
+    model_args = [
+        f"pretrained={model_name}",
+        f"dtype={dtype}",
+        f"max_model_len={max_model_len}",
+        f"max_num_seqs={max_num_seqs}",
+        f"gpu_memory_utilization={gpu_util}",
+        "trust_remote_code=True",
+    ]
+    if enforce_eager:
+        model_args.append("enforce_eager=True")
+    if language_model_only:
+        model_args.append("language_model_only=True")
+    if quantization:
+        model_args.append(f"quantization={quantization}")
+    if enable_thinking is not None:
+        model_args.append(f"enable_thinking={enable_thinking}")
+    return model_args
+
+
+def build_lm_eval_cmd(py, model_args, tasks, batch_size, out_dir, apply_chat_template=False, limit=None):
+    cmd = [
+        py, "-m", "lm_eval",
+        "--model", "vllm",
+        "--model_args", ",".join(model_args),
+        "--tasks", ",".join(tasks),
+        "--batch_size", str(batch_size),
+    ]
+    if apply_chat_template:
+        cmd.append("--apply_chat_template")
+    cmd.extend(["--output_path", out_dir])
+    if limit:
+        cmd.extend(["--limit", str(limit)])
+    return cmd
 
 
 def extract_scores(raw_results):
@@ -73,56 +126,64 @@ def run_lm_eval(
     baseline_report=None,
     python_bin=None,
     log_dir="logs",
+    enable_thinking=False,
+    tasks=None,
 ):
     logger = RunLogger("eval", f"lm_eval_{tag}", log_dir)
-    tasks = QUICK_TASKS if mode == "quick" else FULL_TASKS
+    selected_tasks = list(tasks) if tasks else (QUICK_TASKS if mode == "quick" else FULL_TASKS)
+    gen_tasks, loglik_tasks = split_tasks(selected_tasks)
     tag_dir = os.path.join(out_dir, tag)
     raw_dir = os.path.join(tag_dir, "lm_eval_raw")
     os.makedirs(raw_dir, exist_ok=True)
 
-    model_args = [
-        f"pretrained={model_name}",
-        f"dtype={dtype}",
-        f"max_model_len={max_model_len}",
-        f"max_num_seqs={max_num_seqs}",
-        f"gpu_memory_utilization={gpu_util}",
-        "trust_remote_code=True",
-    ]
-    if enforce_eager:
-        model_args.append("enforce_eager=True")
-    if language_model_only:
-        model_args.append("language_model_only=True")
-    if quantization:
-        model_args.append(f"quantization={quantization}")
-
     py = python_bin or sys.executable
-    cmd = [
-        py, "-m", "lm_eval",
-        "--model", "vllm",
-        "--model_args", ",".join(model_args),
-        "--tasks", ",".join(tasks),
-        "--batch_size", str(batch_size),
-        "--apply_chat_template",
-        "--output_path", raw_dir,
-    ]
-    if limit:
-        cmd.extend(["--limit", str(limit)])
+    groups = []
+    if gen_tasks:
+        groups.append(("gen", gen_tasks, True, enable_thinking))
+    if loglik_tasks:
+        groups.append(("loglik", loglik_tasks, False, None))
 
-    logger.info(f"running lm_eval mode={mode} tasks={tasks} model={model_name}")
-    proc = subprocess.run(cmd, check=False)
-    if proc.returncode != 0:
-        logger.finish(status="failed", extra={"returncode": proc.returncode})
-        raise RuntimeError(f"lm_eval exited with code {proc.returncode}")
+    scores = {}
+    for group_name, group_tasks, use_chat, group_thinking in groups:
+        group_raw = os.path.join(raw_dir, group_name)
+        os.makedirs(group_raw, exist_ok=True)
+        model_args = build_model_args(
+            model_name,
+            dtype=dtype,
+            max_model_len=max_model_len,
+            max_num_seqs=max_num_seqs,
+            gpu_util=gpu_util,
+            enforce_eager=enforce_eager,
+            language_model_only=language_model_only,
+            quantization=quantization,
+            enable_thinking=group_thinking,
+        )
+        cmd = build_lm_eval_cmd(
+            py,
+            model_args,
+            group_tasks,
+            batch_size,
+            group_raw,
+            apply_chat_template=use_chat,
+            limit=limit,
+        )
+        logger.info(
+            f"running lm_eval group={group_name} tasks={group_tasks} chat_template={use_chat} thinking={group_thinking} model={model_name}"
+        )
+        proc = subprocess.run(cmd, check=False)
+        if proc.returncode != 0:
+            logger.finish(status="failed", extra={"group": group_name, "returncode": proc.returncode})
+            raise RuntimeError(f"lm_eval {group_name} exited with code {proc.returncode}")
 
-    files = sorted(glob.glob(os.path.join(raw_dir, "**", "results_*.json"), recursive=True))
-    if not files:
-        logger.finish(status="failed", extra={"error": "no results json"})
-        raise FileNotFoundError(f"no lm_eval results json found under {raw_dir}")
+        files = sorted(glob.glob(os.path.join(group_raw, "**", "results_*.json"), recursive=True))
+        if not files:
+            logger.finish(status="failed", extra={"group": group_name, "error": "no results json"})
+            raise FileNotFoundError(f"no lm_eval results json found under {group_raw}")
 
-    with open(files[-1], "r", encoding="utf-8") as f:
-        raw = json.load(f)
+        with open(files[-1], "r", encoding="utf-8") as f:
+            raw = json.load(f)
+        scores.update(extract_scores(raw))
 
-    scores = extract_scores(raw)
     alarms = []
     if baseline_report and os.path.exists(baseline_report):
         with open(baseline_report, "r", encoding="utf-8") as f:
@@ -133,6 +194,7 @@ def run_lm_eval(
         "tag": tag,
         "model": model_name,
         "mode": mode,
+        "enable_thinking": enable_thinking,
         "scores": scores,
         "collapse_alarms": alarms,
     }
@@ -151,18 +213,22 @@ def main():
     ap.add_argument("--out-dir", default="results")
     ap.add_argument("--log-dir", default="logs")
     ap.add_argument("--mode", default="quick", choices=["quick", "full"])
+    ap.add_argument("--tasks", default=None)
     ap.add_argument("--dtype", default="bfloat16")
     ap.add_argument("--max-model-len", type=int, default=8192)
     ap.add_argument("--max-num-seqs", type=int, default=32)
     ap.add_argument("--gpu-util", type=float, default=0.90)
     ap.add_argument("--no-eager", action="store_true")
     ap.add_argument("--lm-only", action="store_true")
+    ap.add_argument("--thinking", action="store_true")
     ap.add_argument("--batch-size", default="auto")
     ap.add_argument("--quantization", default=None)
     ap.add_argument("--limit", type=int, default=None)
     ap.add_argument("--baseline-report", default=None)
     ap.add_argument("--python-bin", default=None)
     args = ap.parse_args()
+
+    task_list = [t.strip() for t in args.tasks.split(",") if t.strip()] if args.tasks else None
 
     rep = run_lm_eval(
         args.model,
@@ -181,6 +247,8 @@ def main():
         args.baseline_report,
         args.python_bin,
         args.log_dir,
+        args.thinking,
+        task_list,
     )
     print(json.dumps(rep, indent=2))
 

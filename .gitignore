@@ -31,14 +31,16 @@ env/
 Thumbs.db
 desktop.ini
 
-# Personal scripts, monitors, notes (never pushed)
+# Personal scripts, monitors, notes, internal tests
 /local/
+/tests/
 
 # Large artifacts: data, checkpoints, model weights, logs
 /data/
 /checkpoint/
 /models/
 /logs/
+results/*/lm_eval_raw/
 stage_*/data/
 stage_*/checkpoint/
 stage_*/models/
